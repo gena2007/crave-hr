@@ -7515,3 +7515,38 @@ body.js-drawer-open { overflow: hidden; }
   transform: translateY(0);
 }
 
+
+
+/* Header cart item count badge */
+#root .sp-winter-header__actions .sph__cart {
+  position: relative;
+}
+
+#root .sp-winter-header__actions .sph__cart-count {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid #FFFFFF;
+  border-radius: 999px;
+  background: #FF5426;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#root .sp-winter-header__actions .sph__cart-count.sp-gray {
+  display: none;
+}
+
