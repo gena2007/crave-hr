@@ -19,19 +19,10 @@
 
 {% comment %} 库存告急 {% endcomment %}
 {%- capture sp_stock_module -%}
-  <p class="sp-winter-hero__stock sp-winter-bottom-offer__stock">
-    <img
-      class="sp-winter-bottom-offer__fire"
-      src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-fire-icon.png?v=1796030480"
-      alt=""
-      width="45"
-      height="45"
-      loading="lazy"
-      decoding="async"
-      aria-hidden="true"
-    >
-    <span class="sp-winter-bottom-offer__divider" aria-hidden="true"></span>
-    <span>Current Stock Level: <strong>LOW</strong></span>
+  <p class="sp-winter-hero__stock">
+    <span aria-hidden="true">🔥</span> Current Stock Level
+    <span class="sp-winter-hero__meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    <span class="sp-winter-hero__level">LOW</span>
   </p>
 {%- endcapture -%}
 
