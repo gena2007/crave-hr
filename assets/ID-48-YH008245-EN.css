@@ -7394,3 +7394,15 @@ body.js-drawer-open { overflow: hidden; }
   line-height: inherit !important;
 }
 
+
+
+/* Cart drawer checkout button: match product Buy Now background + hover */
+#root .sp-page-cart-drawer .sp-page-cart-drawer__checkout {
+  background: #1C8F2B !important;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+#root .sp-page-cart-drawer .sp-page-cart-drawer__checkout:hover {
+  background: #137322 !important;
+}
+
