@@ -7406,3 +7406,59 @@ body.js-drawer-open { overflow: hidden; }
   background: #137322 !important;
 }
 
+
+
+/* ===== Cart drawer: green checkout button + footer anchored at bottom ===== */
+
+/* The drawer is outside #root, so intentionally do not prefix these rules with #root.
+   Use stronger selectors to override the orange button styles from the extracted CSS. */
+.sp-page-cart-drawer .sp-page-cart-drawer__footer .sp-page-cart-drawer__checkout,
+.sp-page-cart-drawer__panel .sp-page-cart-drawer__checkout {
+  background: #1C8F2B !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+
+.sp-page-cart-drawer .sp-page-cart-drawer__footer .sp-page-cart-drawer__checkout:hover,
+.sp-page-cart-drawer__panel .sp-page-cart-drawer__checkout:hover {
+  background: #137322 !important;
+  background-image: none !important;
+}
+
+/* Keep the subtotal + checkout area visible at the bottom, including an empty cart. */
+.sp-page-cart-drawer__panel {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100% !important;
+  overflow: hidden !important;
+}
+
+.sp-page-cart-drawer__items {
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+}
+
+/* Do not collapse the item region when the cart is empty/loading. */
+.sp-page-cart-drawer:has(.sp-page-cart-drawer__empty.is-visible) .sp-page-cart-drawer__items,
+.sp-page-cart-drawer:has([data-sp-cart-empty].is-visible) .sp-page-cart-drawer__items {
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  padding: 12px !important;
+}
+
+/* Keep footer visible and anchored even if page-shopping.js toggles the hidden attribute. */
+.sp-page-cart-drawer__footer,
+.sp-page-cart-drawer__footer[hidden] {
+  display: block !important;
+  flex: 0 0 auto !important;
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: auto !important;
+  background: #FFFFFF !important;
+  border-top: 1px solid #e8ebef !important;
+}
+
