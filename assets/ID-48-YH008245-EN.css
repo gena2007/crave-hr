@@ -7462,3 +7462,56 @@ body.js-drawer-open { overflow: hidden; }
   border-top: 1px solid #e8ebef !important;
 }
 
+
+
+/* Override extracted orange hover shadow on the exact cart checkout button */
+.sp-page-cart-drawer__checkout.js-cart-drawer__checkout {
+  background: #1C8F2B !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.sp-page-cart-drawer__checkout.js-cart-drawer__checkout:hover,
+.sp-page-cart-drawer__checkout.js-cart-drawer__checkout:focus-visible {
+  background: #137322 !important;
+  background-image: none !important;
+  box-shadow: 0 6px 14px rgb(28 152 28 / 24%) !important;
+  transform: translateY(-2px) !important;
+}
+
+.sp-page-cart-drawer__checkout.js-cart-drawer__checkout:active {
+  box-shadow: none !important;
+  transform: translateY(0) !important;
+}
+
+
+
+/* Fix duplicate borders on cart quantity controls.
+   Keep the border on the remove button only; quantity +/- buttons stay borderless. */
+.sp-page-cart-drawer .sp-cart-drawer__qty button {
+  border: 0 !important;
+  outline: none;
+  box-shadow: none !important;
+}
+
+.sp-page-cart-drawer .sp-cart-drawer__remove {
+  border: 1px solid #ddd;
+}
+
+
+
+/* Header Order button hover */
+#root .sp-winter-header__row .sp-winter-header__order {
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+#root .sp-winter-header__row .sp-winter-header__order:hover {
+  background: #137322;
+  color: #fff;
+  box-shadow: 0 4px 10px rgb(28 152 28 / 22%);
+}
+
+#root .sp-winter-header__row .sp-winter-header__order:active {
+  transform: translateY(0);
+}
+
