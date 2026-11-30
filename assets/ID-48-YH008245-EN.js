@@ -69,58 +69,84 @@
 
 /* 足部问题切换 */
 (() => {
-  const root = document.querySelector('#root [data-sp-foot-problems]');
-  if (!root) return;
-  const tabs = Array.from(root.querySelectorAll('[data-foot-index]'));
-  const panels = Array.from(root.querySelectorAll('[data-foot-panel]'));
-  const card = root.querySelector('.sp-winter-foot-problems__card');
-  let current = 0;
-  let animation = null;
-  function select(index, step) {
-    if (!panels.length) return;
-    const next = (index + panels.length) % panels.length;
-    if (next === current) return;
-    // 箭头优先使用实际点击方向，确保首尾循环时方向一致。
-    const direction = (step || next - current) > 0 ? 'next' : 'prev';
-    current = next;
-    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === current)));
-    panels.forEach((panel, i) => {
-      if (i !== current) {
-        panel.hidden = true;
+  function initFootProblems() {
+    const root = document.querySelector('#root [data-sp-foot-problems]');
+
+    if (!root || root.dataset.footTabsReady === 'true') return;
+
+    const tabs = [...root.querySelectorAll('[data-foot-index]')];
+    const panels = [...root.querySelectorAll('[data-foot-panel]')];
+    const card = root.querySelector('.sp-winter-foot-problems__card');
+
+    if (!tabs.length || !panels.length) return;
+
+    root.dataset.footTabsReady = 'true';
+
+    let current = Math.max(
+      0,
+      tabs.findIndex(tab => tab.getAttribute('aria-pressed') === 'true')
+    );
+
+    function select(index) {
+      const next = (index + panels.length) % panels.length;
+      if (next === current) return;
+
+      current = next;
+
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-pressed', String(i === current));
+      });
+
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== current;
+      });
+
+      const panel = panels[current];
+
+      panel.querySelectorAll('img[data-src]').forEach(img => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+
+      panel.querySelectorAll('img[data-srcset]').forEach(img => {
+        img.srcset = img.dataset.srcset;
+        img.removeAttribute('data-srcset');
+      });
+
+      if (
+        card &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        typeof card.animate === 'function'
+      ) {
+        card.animate(
+          [
+            { opacity: 0.6, transform: 'translateX(24px)' },
+            { opacity: 1, transform: 'translateX(0)' }
+          ],
+          {
+            duration: 350,
+            easing: 'ease-out'
+          }
+        );
       }
-    });
-    const panel = panels[current];
-    panel.querySelectorAll('img[data-src]').forEach(img => {
-      img.src = img.dataset.src;
-      img.removeAttribute('data-src');
-    });
-    panel.hidden = false;
-    // 每次切换主动触发，快速点击时取消上一次动画。
-    if (!card) return;
-    if (animation) animation.cancel();
-    card.classList.remove('is-foot-sliding');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const offset = (direction === 'next' ? 1 : -1) * (window.innerWidth <= 768 ? 28 : 40);
-    if (typeof card.animate === 'function') {
-      animation = card.animate([
-        { transform: `translateX(${offset}px)`, opacity: .55 },
-        { transform: 'translateX(0)', opacity: 1 }
-      ], { duration: 420, easing: 'cubic-bezier(.22,.61,.36,1)' });
-    } else {
-      card.style.setProperty('--sp-foot-offset', `${offset}px`);
-      void card.offsetWidth;
-      card.classList.add('is-foot-sliding');
     }
+
+    root.addEventListener('click', event => {
+      const tab = event.target.closest('[data-foot-index]');
+      if (!tab || !root.contains(tab)) return;
+
+      event.preventDefault();
+      select(Number(tab.dataset.footIndex));
+    });
   }
-  root.addEventListener('click', event => {
-    const tab = event.target.closest('[data-foot-index]');
-    const arrow = event.target.closest('[data-foot-step]');
-    if (tab) select(Number(tab.dataset.footIndex));
-    else if (arrow) {
-      const step = Number(arrow.dataset.footStep);
-      select(current + step, step);
-    }
-  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFootProblems, {
+      once: true
+    });
+  } else {
+    initFootProblems();
+  }
 })();
 
 /* 购物车交互 */
