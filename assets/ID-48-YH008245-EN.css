@@ -7323,3 +7323,74 @@ body.js-drawer-open { overflow: hidden; }
     padding-bottom: 14px;
   }
 }
+
+
+
+/* ===== Keep pain-point stock independent from bottom-offer stock ===== */
+/* Pain-point stock uses the compact hero stock indicator: dot + label + meter + LOW.
+   It must not inherit the bottom offer's bordered 45px fire-icon card design. */
+#root .sp-winter-pain-point__offer .sp-winter-hero__stock {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  color: #0D2638 !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-hero__stock > span:first-child {
+  display: inline-block !important;
+  flex: 0 0 10px !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 4px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #ff5426 !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-hero__meter {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  gap: 2px !important;
+  margin: 0 2px !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-hero__meter span {
+  display: block !important;
+  flex: 0 0 9px !important;
+  width: 9px !important;
+  height: 9px !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: #d9d9d9 !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-hero__meter span:first-child {
+  background: #ff5426 !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-hero__level {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #e44832 !important;
+  font-weight: 700 !important;
+  line-height: inherit !important;
+}
+
