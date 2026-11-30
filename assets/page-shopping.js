@@ -578,6 +578,9 @@
     var thumbsElement = document.querySelector("[data-sp-product-thumbs]");
     if (!galleryElement || typeof window.Swiper !== "function") return;
 
+    var thumbsStayHorizontal =
+      thumbsElement && thumbsElement.getAttribute("data-thumbs-direction") === "horizontal";
+
     state.thumbsSwiper = thumbsElement && (thumbsElement.swiper || new window.Swiper(thumbsElement, {
       direction: "horizontal",
       loop: false,
@@ -591,11 +594,11 @@
         sensitivity: 1.2,    // 滚动灵敏度
         forceToAxis: true,   // 水平swiper只响应水平滚动、垂直只响应垂直（强烈建议开启）
       },
-      breakpoints: { 
-        1081: { 
-          direction: "vertical", 
-          spaceBetween: 8 
-        } 
+      breakpoints: thumbsStayHorizontal ? {} : {
+        1081: {
+          direction: "vertical",
+          spaceBetween: 8
+        }
       }
     }));
 
