@@ -1,4 +1,4 @@
-﻿<link
+<link
   rel="preload"
   as="image"
   href="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-video-poster.png?v=1796004375"
@@ -190,7 +190,7 @@
     data-thumbs-direction="horizontal"
   >
     <button
-      class="sp-product-thumbs__arrow sp-product-thumbs__arrow--prev"
+      class="sp-product-thumbs__arrow sp-product-thumbs__arrow--prev js-thumb-prev"
       type="button"
       data-sp-thumbs-prev
       aria-label="Previous product thumbnails"
@@ -218,7 +218,7 @@
       {%- endfor -%}
     </div>
     <button
-      class="sp-product-thumbs__arrow sp-product-thumbs__arrow--next"
+      class="sp-product-thumbs__arrow sp-product-thumbs__arrow--next js-thumb-next"
       type="button"
       data-sp-thumbs-next
       aria-label="Next product thumbnails"
@@ -328,7 +328,7 @@
         <span class="sp-winter-header__delivery">Cash on Delivery</span>
       </div>
 
-      <nav class="sp-winter-header__nav" id="sp-winter-header-menu" aria-label="Section navigation">
+      <nav class="sp-winter-header__nav" data-header-menu id="sp-winter-header-menu" aria-label="Section navigation">
         <a href="#size">Size Chart</a>
         <a href="#reviews">Reviews</a>
         <a href="#faq">FAQ</a>
@@ -341,7 +341,7 @@
           </span>
         </button>
         <a class="sp-winter-header__order" href="#shopping">ORDER NOW</a>
-        <button class="sp-winter-header__toggle" type="button" aria-label="Open menu" aria-controls="sp-winter-header-menu" aria-expanded="false">
+        <button class="sp-winter-header__toggle js-header-menu-btn" type="button" aria-label="Open menu" aria-controls="sp-winter-header-menu" aria-expanded="false">
           <svg class="sp-winter-header__icon sp-menu-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" fill="none" stroke="currentColor" stroke-width="3"/></svg>
           <svg class="sp-winter-header__icon sp-menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg>
         </button>
@@ -1048,9 +1048,9 @@
         <div class="sp-winter-product__quantity">
           <label for="sp-product-quantity">Quantity</label>
           <div class="sp-winter-product__stepper">
-            <button type="button" data-sp-qty-step="-1" aria-label="Decrease quantity">−</button>
-            <input id="sp-product-quantity" class="js-quantity" name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
-            <button type="button" data-sp-qty-step="1" aria-label="Increase quantity">+</button>
+            <button type="button" class="js-reduce" aria-label="Decrease quantity">−</button>
+            <input id="sp-product-quantity" class="js-quantity js-calcNumber" name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <button type="button" class="js-add" aria-label="Increase quantity">+</button>
           </div>
         </div>
         {% comment %} 静态营销库存展示：修改 --sp-stock-progress 即可调整进度条；实际可售状态仍由购买逻辑校验 {% endcomment %}
@@ -1257,4 +1257,4 @@
 <script src="{{ 'jquery.min.js' | asset_url }}" defer></script>
 <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
 <script src="{{ 'page-shopping.js' | asset_url }}" defer></script>
-<script src="{{ 'ID-48-YH008245-EN.js' | asset_url }}" defer></script>
+
