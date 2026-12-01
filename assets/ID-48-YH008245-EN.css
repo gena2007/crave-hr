@@ -7996,7 +7996,6 @@ body.js-drawer-open { overflow: hidden; }
     #root.sp-winter-boots .sp-winter-foot-problems__inner,
     #root.sp-winter-boots .sp-winter-gallery__track {
       width: calc(100% - 32px);
-      max-width: var(--sp-mobile-width)
     }
 
     /* Pain-point grid uses the parent container's existing 15px side spacing */
