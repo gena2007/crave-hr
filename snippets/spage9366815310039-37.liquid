@@ -21,7 +21,7 @@
 {%- capture sp_stock_module -%}
   <p class="sp-winter-hero__stock">
     <span aria-hidden="true">🔥</span> Current Stock Level
-    <span class`="sp-winter-hero__meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    <span class="sp-winter-hero__meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
     <span class="sp-winter-hero__level">LOW</span>
   </p>
 {%- endcapture -%}
@@ -245,7 +245,7 @@
   "
 >
   {% comment %} 公告栏（Announcement Bar） {% endcomment %}
-  <div class="sp-winter-announcement" data-sp-announcement>
+  <div class="sp-winter-announcement" data-sp-announcement data-countdown-hours="3">
     <div class="sp-winter-announcement__inner">
       <div class="sp-winter-announcement__offer">
         <span class="desc">ORDER NOW AND GET</span>
@@ -339,8 +339,6 @@
       </div>
     </div>
   </header>
-  {% comment %} P0 顶部导航交互：独立原生 JS，不依赖外部脚本 {% endcomment %}
-  
 
   {% comment %} 首屏 Banner {% endcomment %}
   <section class="sp-winter-hero" aria-labelledby="sp-winter-hero-title">
@@ -403,11 +401,7 @@
       </div>
     </div>
   </section>
-  {% comment %} P0：首屏视频点击播放，点击前只请求 poster；保留临时 source 格式 {% endcomment %}
-  
 
-  {% comment %} 独立保障模块：可复用，不与 Banner 布局耦合 {% endcomment %}
-  
   <section class="sp-winter-trust" aria-label="Shopping benefits">
     <div class="sp-winter-container sp-winter-trust__grid">
       <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-back.webp?v=1796001346" alt="" aria-hidden="true" data-sp-icon="money-back"><div><h2 >30-Day Money Back</h2><p >We're confident you'll love it—try it risk-free for 30 days or request a full refund.</p></div></article>
@@ -457,9 +451,6 @@
     </div>
   </section>
 
-  {% comment %} 足部问题对比模块：PC / MB 共用结构，图片按分类加载 {% endcomment %}
-  
-  {% comment %} 图片配置：上传以下十张图片到 Shopify Files，或将 file_url 替换为真实 CDN 地址。 {% endcomment %}
   {%- assign sp_foot_names = 'Plantar Fasciitis|Flat Feet|Bunions|Achilles Strain|Hammertoes' | split: '|' -%}
   {%- assign sp_foot_keys = 'plantar-fasciitis|flat-feet|bunions|achilles-strain|hammertoes' | split: '|' -%}
   <section class="sp-winter-foot-problems" aria-labelledby="sp-foot-title" data-sp-foot-problems>
@@ -715,7 +706,7 @@
           <div class="sp-winter-steady__offer">
             <a class="sp-winter-steady__cta" href="#shopping">GET <span class="js-bind-discount-percent">50%</span> OFF TODAY ONLY! <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="m13 8 8 8-8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <p class="sp-winter-steady__cod">CASH ON DELIVERY</p>
-            <p class="sp-winter-steady__note"><img class="sp-winter-steady__note-icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-note.png?v=1796034982" width="20" height="20" loading="lazy" decoding="async" alt=""><span class="sp-winter-steady__note-copy"><strong>Note:</strong> <span>This item is not available on Amazon or eBay</span></span></p>
+            <p class="sp-winter-steady__note"><img class="sp-winter-steady__note-icon common-mb--hide" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-note.png?v=1796034982" width="20" height="20" loading="lazy" decoding="async" alt=""><span class="sp-winter-steady__note-copy"><strong>Note:</strong> <span>This item is not available on Amazon or eBay</span></span></p>
           </div>
         </div>
       </article>
@@ -766,15 +757,16 @@
     <div class="sp-winter-study__comparison">
       <h2 class="sp-winter-study__title" id="sp-study-comparison-title">Stop Tolerating Bunion Pain From Ordinary Boots</h2>
       <p class="sp-winter-study__desc">Plenty of stylish options look great, yet their narrow, generic build leaves your feet throbbing.</p>
-      {% comment %} 产品图片独立于表格白色圆角卡片，底部略微覆盖卡片 {% endcomment %}
-      <div class="sp-winter-study__table-head" aria-hidden="true">
-        <div></div>
-        <div><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-ourboots.webp?v=1795765335" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-        <div><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-regular.webp?v=1795773597" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-        <div><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-insoles.webp?v=1795773597" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-        <div><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-anklesleeve.webp?v=1795773596" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="sp-winter-study__table-card">
+      {% comment %} 图片表头与对比表共用同一个高亮列外框 {% endcomment %}
+      <div class="sp-winter-study__table-frame">
+        <div class="sp-winter-study__table-head" aria-hidden="true">
+          <div></div>
+          <div><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-ourboots.webp?v=1795765335" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+          <div><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-regular.webp?v=1795773597" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+          <div><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-insoles.webp?v=1795773597" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+          <div><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-anklesleeve.webp?v=1795773596" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="sp-winter-study__table-card">
       <table class="sp-winter-study__table" aria-labelledby="sp-study-comparison-title">
         <tbody>
           <tr class="sp-winter-study__names"><td></td><th scope="col">Our Boots</th><th scope="col">Regular Shoes</th><th scope="col">Orthotic Insoles</th><th scope="col">Compression Ankle Sleeve</th></tr>
@@ -788,6 +780,7 @@
           <tr><th scope="row">Stylish design</th><td><span class="sp-winter-study__mark sp-winter-study__mark--yes" role="img" aria-label="Yes">{{ sp_op_right_icon }}</span></td><td><span class="sp-winter-study__mark sp-winter-study__mark--yes" role="img" aria-label="Yes">{{ sp_op-other-right_icon }}</span></td><td><span class="sp-winter-study__mark" role="img" aria-label="No">{{ sp_op-other_wrong_icon }}</span></td><td><span class="sp-winter-study__mark" role="img" aria-label="No">{{ sp_op-other_wrong_icon }}</span></td></tr>
         </tbody>
       </table>
+        </div>
       </div>
     </div>
     {% comment %} 03 购买操作区 {% endcomment %}
@@ -798,13 +791,12 @@
           <span><span class="js-bind-discount-percent">50%</span> off</span>
         </span>
         <span class="sp-winter-study__cta-text">GET&nbsp;<span class="js-bind-discount-percent">50%</span>&nbsp;OFF TODAY ONLY!</span><svg class="sp-winter-study__arrow" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" stroke="currentColor"/><path d="m11 7 7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <p class="sp-winter-study__promo">🔥 Order now and get an <strong>amazing&nbsp;<span class="js-bind-discount-percent">50%</span>&nbsp;off.</strong></p>
+      <p class="sp-winter-study__promo"><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-fire-icon.png?v=1796030480" alt="" width="40" decoding="async" /> Order now and get an <strong>amazing&nbsp;<span class="js-bind-discount-percent">50%</span>&nbsp;off.</strong></p>
       <p class="sp-winter-study__hurry"><img class="sp-winter-study__hurry-icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-time-icon.webp?v=1796021906" width="20" height="20" loading="lazy" decoding="async" alt=""><span>Hurry now—stock is already running low!</span></p>
     </div>
   </div>
 </section>
 
-{% comment %} 用户评论模块：PC / 移动端独立样式 {% endcomment %}
 
 {% comment %} 评论展示：截图文案供设计预览；上线前核实评论、评分和验证状态 {% endcomment %}
 <section class="sp-winter-reviews" id="reviews" aria-labelledby="sp-winter-reviews-title">
@@ -921,10 +913,7 @@
   </div>
 </section>
 
-
-
 {% comment %} 智能细节展示：三张视频功能卡片 {% endcomment %}
-
 <section class="sp-winter-details" aria-labelledby="sp-winter-details-title">
   <div class="sp-winter-container">
     <header class="sp-winter-details__heading">
@@ -968,8 +957,8 @@
     </div>
   </div>
 </section>
-{% comment %} 尺码表：PC 双列 / 移动端纵向排列 {% endcomment %}
 
+{% comment %} 尺码表：PC 双列 / 移动端纵向排列 {% endcomment %}
 <section class="sp-size-module" id="size" aria-labelledby="sp-size-title">
   <div class="sp-size-module__inner">
     <h2 class="sp-size-module__title" id="sp-size-title">Size Chart</h2>
@@ -1019,15 +1008,14 @@
       <div class="sp-winter-product__media">
         {{ sp_product_image_module }}
         <div class="sp-winter-product__cod">
-          <img class="sp-winter-product__cod-bg" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-delivery-bg.png?v=1796003352" alt="" loading="lazy" decoding="async">
+          <img class="sp-winter-product__cod-bg" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-delivery-bg.png?v=1796003352" alt="" loading="lazy" decoding="async" />
           <div class="sp-winter-product__cod-copy">
             <strong>CASH ON <span>DELIVERY</span></strong>
-            <p>Pay for your order when it arrives.</p>
-            {% comment %} COD 三个独立图标及可翻译文案 {% endcomment %}
+            <p class="common-mb--hide">Pay for your order when it arrives.</p>
             <div class="sp-winter-product__cod-benefits">
               <div class="sp-winter-product__cod-benefit"><span class="sp-winter-product__cod-icon"><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-delivery-icon1.webp?v=1795765335" width="28" height="28" loading="lazy" decoding="async" alt=""></span><span>Pay Upon Delivery</span></div>
               <div class="sp-winter-product__cod-benefit"><span class="sp-winter-product__cod-icon"><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-delivery-icon2.webp?v=1795765335" width="28" height="28" loading="lazy" decoding="async" alt=""></span><span>Secure &amp; Reliable</span></div>
-              <div class="sp-winter-product__cod-benefit"><span class="sp-winter-product__cod-icon"><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-delivery-icon3.webp?v=1795765334" width="28" height="28" loading="lazy" decoding="async" alt=""></span><span>Hassle-Free Shopping</span></div>
+              <div class="sp-winter-product__cod-benefit common-mb--hide"><span class="sp-winter-product__cod-icon"><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-delivery-icon3.webp?v=1795765334" width="28" height="28" loading="lazy" decoding="async" alt=""></span><span>Hassle-Free Shopping</span></div>
             </div>
           </div>
         </div>
@@ -1047,7 +1035,7 @@
         </div>
         {{ sp_product_price_module }}
         <p class="sp-winter-product__delivery">
-          <img class="sp-winter-product__delivery-icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-shipping-icon.png?v=1796028521" width="20" height="20" loading="lazy" decoding="async" alt="">
+          <img class="sp-winter-product__delivery-icon common-mb--hide" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-shipping-icon.png?v=1796028521" width="20" height="20" loading="lazy" decoding="async" alt="">
           <span>Order today, estimated delivery: November 20 – November 24</span>
         </p>
         {{ sp_product_variant_module }}
@@ -1116,8 +1104,6 @@
   
 
   {% comment %} FAQ {% endcomment %}
-  {% comment %} 独立响应式样式，原生折叠，无需 JS {% endcomment %}
-  
   <section class="sp-faq" id="faq" aria-labelledby="sp-faq-title">
     <div class="sp-faq__inner">
       <h2 class="sp-faq__title" id="sp-faq-title">Frequently Asked Questions</h2>
@@ -1141,10 +1127,7 @@
     </div>
   </section>
 
-  
-
-  {% comment %} FAQ 下方独立购买引导模块（不属于 FAQ） {% endcomment %}
-  
+  {% comment %} 购买引导 {% endcomment %}
   <section class="sp-winter-bottom-offer" aria-label="Special offer">
     <div class="sp-winter-bottom-offer__inner">
       <a class="sp-winter-bottom-offer__cta" href="#shopping">
@@ -1171,11 +1154,6 @@
       </p>
     </div>
   </section>
-
-
-
-  {% comment %} Back to top moved outside #root to avoid fixed-position containing-block issues {% endcomment %}
-
 </div>
 
   <button
@@ -1196,19 +1174,7 @@
     </svg>
   </button>
 
-{% comment %} 外部字体采用非阻塞加载；字体未就绪时使用原有 fallback，禁用 JS 时正常加载 {% endcomment %}
-<link rel="stylesheet" href="https://cdn.shopify.com/s/files/1/0807/0086/6801/files/ID-26-YH008260-HR_2.css?v=1792653134">
-<noscript>
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@1adybug/oppo-sans@0.1.1/index.min.css"
->
-</noscript>
-{% comment %} Swiper CSS 保留同步加载，避免现有轮播初始化时缺少必要样式 {% endcomment %}
 {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
-
-{% comment %} JS 分级调度：P0 购买依赖按原顺序 defer；P1 首次绘制后空闲执行；P2 可视区域按需执行 {% endcomment %}
-
 
 {% comment %} 购物车弹窗 {% endcomment %}
 <div
@@ -1258,7 +1224,6 @@
   window.spProductTitle = {{ product.title | json }}; {% comment %} 产品标题 {% endcomment %}
   window.spInventory = { {% for v in product.variants %}{{ v.id | json | prepend: '"' | append: '"' }}: {% if v.inventory_management != blank and v.inventory_policy == 'deny' %}{{ v.inventory_quantity | json }}{% else %}null{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %} };
 </script>
-
 
 <script src="{{ 'jquery.min.js' | asset_url }}" defer></script>
 <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
