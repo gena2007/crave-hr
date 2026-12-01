@@ -6421,6 +6421,7 @@ body.js-drawer-open { overflow: hidden; }
 
     #root .sp-winter-hero__shipping {
       gap: 5px;
+      font-size: 12px;
     }
 
     #root .sp-winter-hero__shipping::before {
@@ -6434,7 +6435,7 @@ body.js-drawer-open { overflow: hidden; }
       height: 40px;
       min-height: 40px;
       gap: 3px;
-      font-size: 16px;
+      font-size: 12px;
       line-height: 1.2;
     }
 
