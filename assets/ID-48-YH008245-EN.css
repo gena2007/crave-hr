@@ -222,7 +222,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 25px;
     min-height: 70px;
     padding: 8px 12px;
     border: 1px solid #b6b6b6;
@@ -388,12 +388,16 @@
 
   /* 03 顶部导航：Critical CSS / PC 80px，移动端 46px */
   #root .sp-winter-header {
-    position: relative;
-    z-index: 10;
-    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+box-sizing: border-box;
     height: clamp(46px, calc(34.03px + 3.1925vw), 80px);
     background: #F5F5F5FF;
     color: #0D2638;
+
+
   }
 
   #root .sp-winter-header__row {
@@ -7550,3 +7554,183 @@ body.js-drawer-open { overflow: hidden; }
   display: none;
 }
 
+
+/* ===== Stock indicator: shared fire artwork + hero design ===== */
+#root .sp-winter-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Generic hero availability stock: restored by removing the added design-card overrides. */
+
+/* Pain-point offer stock only — deliberately does not affect hero availability stock */
+#root .sp-winter-pain-point__offer .sp-winter-hero__stock.sp-winter-pain-point__stock {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  width: min(600px, 100%) !important;
+  max-width: 600px !important;
+  height: 70px !important;
+  min-height: 70px !important;
+  margin: 0 !important;
+  padding: 6px 14px !important;
+  border: 1px solid #333333 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  color: #0D2638 !important;
+  font-size: clamp(12px, calc(10.5px + 0.5vw), 18px) !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__fire {
+  display: block !important;
+  flex: 0 0 56px !important;
+  width: 56px !important;
+  height: 56px !important;
+  object-fit: contain !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__divider {
+  display: block !important;
+  flex: 0 0 1px !important;
+  width: 1px !important;
+  height: 38px !important;
+  margin: 0 25px !important;
+  background: #CCCCCC !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__stock-label {
+  color: #0D2638 !important;
+  font-weight: 400 !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__meter {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__meter span {
+  box-sizing: border-box !important;
+  display: block !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  border: 1px solid #666 !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__meter span:first-child {
+  border-color: #E71515 !important;
+  background: #E71515 !important;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__level {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #E71515 !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 768px) {
+  #root .sp-winter-pain-point__offer .sp-winter-hero__stock.sp-winter-pain-point__stock {
+    gap: 6px !important;
+    width: 100% !important;
+    height: 70px !important;
+    min-height: 70px !important;
+    padding: 6px 8px !important;
+    font-size: clamp(11px, 3.2vw, 14px) !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__fire {
+    flex-basis: 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__divider {
+    height: 30px !important;
+    margin: 0 3px !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__meter {
+    gap: 3px !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__meter span {
+    flex-basis: 12px !important;
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__level {
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #root .sp-winter-pain-point__offer .sp-winter-hero__stock.sp-winter-pain-point__stock {
+    gap: 4px !important;
+    padding-inline: 5px !important;
+    font-size: 10.5px !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__fire {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__divider {
+    margin-inline: 2px !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__meter {
+    gap: 2px !important;
+  }
+
+  #root .sp-winter-pain-point__offer .sp-winter-pain-point__stock .sp-winter-hero__meter span {
+    flex-basis: 10px !important;
+    width: 10px !important;
+    height: 10px !important;
+  }
+}
+
+
+
+/* Pain-point stock fire image sizing only */
+#root .sp-winter-pain-point__offer .sp-winter-hero__stock.sp-winter-pain-point__stock .sp-winter-hero__fire {
+  box-sizing: border-box !important;
+  width: 45px !important;
+  height: 45px !important;
+  flex: 0 0 45px !important;
+  object-fit: contain !important;
+  padding: 4px !important;
+  background: #fcece5;
+  border-radius: 50%;
+}
+
+#root .sp-winter-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 14px rgb(13 38 56 / 12%);
+  transition: box-shadow .25s ease;
+}
+
+/* Slightly stronger separation on hover/focus without changing header colors */
+#root .sp-winter-header:hover,
+#root .sp-winter-header:focus-within {
+  box-shadow: 0 5px 18px rgb(13 38 56 / 16%);
+}
