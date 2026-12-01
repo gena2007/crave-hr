@@ -1,38 +1,45 @@
-/* 公告栏倒计时 */
+/* 公告栏倒计时：保留 30 小时 duration，使用秒数递减 */
 (function () {
   var bar = document.querySelector('#root [data-sp-announcement]');
-  if (!bar || bar.dataset.timerReady) return;
-  bar.dataset.timerReady = 'true';
-  var duration = 3 * 60 * 60 * 1000;
-  
-  var key = 'sp-winter-announcement-deadline:v2:' + location.pathname;
-  var deadline = Date.now() + duration;
-  try {
-    var saved = Number(localStorage.getItem(key));
-    if (Number.isFinite(saved) && saved > 0) deadline = saved;
-    else localStorage.setItem(key, String(deadline));
-  } catch (e) {  }
+  if (!bar || bar.dataset.timerReady === 'true') return;
+
+  var duration = 13 * 60 * 60 * 1000 * 1;
+  var remaining = Math.floor(duration / 1000);
+
   var fields = {};
-  bar.querySelectorAll('[data-sp-time]').forEach(function (el) { fields[el.dataset.spTime] = el; });
-  var timer;
+  bar.querySelectorAll('[data-sp-time]').forEach(function (el) {
+    fields[el.dataset.spTime] = el;
+  });
+
+  bar.dataset.timerReady = 'true';
+  var timer = null;
+
   function update() {
-    var left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-    var values = { days: Math.floor(left / 86400), hours: Math.floor(left / 3600) % 24,
-      minutes: Math.floor(left / 60) % 60, seconds: left % 60 };
+    var values = {
+      days: Math.floor(remaining / 86400),
+      hours: Math.floor(remaining / 3600) % 24,
+      minutes: Math.floor(remaining / 60) % 60,
+      seconds: remaining % 60
+    };
+
     Object.keys(values).forEach(function (name) {
-      var value = String(values[name]).padStart(2, '0');
-      if (fields[name].textContent !== value) fields[name].textContent = value;
+      if (!fields[name]) return;
+      fields[name].textContent = String(values[name]).padStart(2, '0');
     });
-    if (!left) {
-      clearInterval(timer);
+
+    if (remaining > 0) {
+      remaining -= 1;
+    } else {
+      window.clearInterval(timer);
+      timer = null;
       bar.dataset.timerExpired = 'true';
-      // 保留折扣展示与原有绑定，倒计时到期仅停止计时。
     }
   }
-  timer = setInterval(update, 1000);
+
   update();
-  window.addEventListener('pageshow', update);
+  timer = window.setInterval(update, 1000);
 })();
+
 
 /* 顶部导航交互 */
 (function () {
@@ -67,87 +74,166 @@
 
 
 
-/* 足部问题切换 */
-(() => {
-  function initFootProblems() {
-    const root = document.querySelector('#root [data-sp-foot-problems]');
+/* 足部问题切换：事件委托，兼容 Shopify 延迟加载 */
+(function () {
+  function getContext(tab) {
+    var root = tab.closest('[data-sp-foot-problems]');
+    if (!root) return null;
 
-    if (!root || root.dataset.footTabsReady === 'true') return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-foot-index]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-foot-panel]'));
+    if (!tabs.length || !panels.length) return null;
 
-    const tabs = [...root.querySelectorAll('[data-foot-index]')];
-    const panels = [...root.querySelectorAll('[data-foot-panel]')];
-    const card = root.querySelector('.sp-winter-foot-problems__card');
+    return {
+      root: root,
+      tabs: tabs,
+      panels: panels,
+      card: root.querySelector('.sp-winter-foot-problems__card')
+    };
+  }
 
-    if (!tabs.length || !panels.length) return;
+  function activate(context, index, animate) {
+    var count = Math.min(context.tabs.length, context.panels.length);
+    if (!count) return;
 
-    root.dataset.footTabsReady = 'true';
+    var next = ((index % count) + count) % count;
+    var previous = context.tabs.findIndex(function (tab) {
+      return tab.getAttribute('aria-pressed') === 'true' || tab.classList.contains('active');
+    });
+    if (previous < 0) previous = 0;
 
-    let current = Math.max(
-      0,
-      tabs.findIndex(tab => tab.getAttribute('aria-pressed') === 'true')
-    );
+    context.tabs.forEach(function (tab, i) {
+      var active = i === next;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-pressed', String(active));
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+    });
 
-    function select(index) {
-      const next = (index + panels.length) % panels.length;
-      if (next === current) return;
+    context.panels.forEach(function (panel, i) {
+      var active = i === next;
+      panel.hidden = !active;
+      panel.setAttribute('aria-hidden', String(!active));
+    });
 
-      current = next;
+    var panel = context.panels[next];
+    panel.querySelectorAll('img[data-src]').forEach(function (img) {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+    panel.querySelectorAll('img[data-srcset]').forEach(function (img) {
+      img.srcset = img.dataset.srcset;
+      img.removeAttribute('data-srcset');
+    });
 
-      tabs.forEach((tab, i) => {
-        tab.setAttribute('aria-pressed', String(i === current));
+    if (!animate || previous === next || !context.card) return;
+
+    var card = context.card;
+    if (card._spFootAnimation) {
+      card._spFootAnimation.cancel();
+      card._spFootAnimation = null;
+    }
+    card.classList.remove('is-foot-sliding');
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var offset = (next >= previous ? 1 : -1) * (window.innerWidth <= 768 ? 28 : 40);
+    if (typeof card.animate === 'function') {
+      card._spFootAnimation = card.animate([
+        { transform: 'translateX(' + offset + 'px)', opacity: 0.55 },
+        { transform: 'translateX(0)', opacity: 1 }
+      ], {
+        duration: 420,
+        easing: 'cubic-bezier(.22,.61,.36,1)'
       });
+    } else {
+      card.style.setProperty('--sp-foot-offset', offset + 'px');
+      void card.offsetWidth;
+      card.classList.add('is-foot-sliding');
+    }
+  }
 
-      panels.forEach((panel, i) => {
-        panel.hidden = i !== current;
-      });
+  function initialize(root) {
+    if (!root || root.dataset.footProblemsInitialized === 'true') return;
+    var firstTab = root.querySelector('[data-foot-index]');
+    if (!firstTab) return;
 
-      const panel = panels[current];
+    var context = getContext(firstTab);
+    if (!context) return;
 
-      panel.querySelectorAll('img[data-src]').forEach(img => {
-        img.src = img.dataset.src;
-        img.removeAttribute('data-src');
-      });
+    root.dataset.footProblemsInitialized = 'true';
+    var activeIndex = context.tabs.findIndex(function (tab) {
+      return tab.getAttribute('aria-pressed') === 'true' || tab.classList.contains('active');
+    });
+    activate(context, activeIndex < 0 ? 0 : activeIndex, false);
+  }
 
-      panel.querySelectorAll('img[data-srcset]').forEach(img => {
-        img.srcset = img.dataset.srcset;
-        img.removeAttribute('data-srcset');
-      });
+  function initializeAll() {
+    document.querySelectorAll('#root [data-sp-foot-problems]').forEach(initialize);
+  }
 
-      if (
-        card &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        typeof card.animate === 'function'
-      ) {
-        card.animate(
-          [
-            { opacity: 0.6, transform: 'translateX(24px)' },
-            { opacity: 1, transform: 'translateX(0)' }
-          ],
-          {
-            duration: 350,
-            easing: 'ease-out'
-          }
-        );
-      }
+  document.addEventListener('click', function (event) {
+    var tab = event.target.closest && event.target.closest('#root [data-sp-foot-problems] [data-foot-index]');
+    if (tab) {
+      var context = getContext(tab);
+      if (!context) return;
+      event.preventDefault();
+
+      var index = Number(tab.getAttribute('data-foot-index'));
+      if (Number.isInteger(index)) activate(context, index, true);
+      return;
     }
 
-    root.addEventListener('click', event => {
-      const tab = event.target.closest('[data-foot-index]');
-      if (!tab || !root.contains(tab)) return;
-
+    var arrow = event.target.closest && event.target.closest('#root [data-sp-foot-problems] [data-foot-step]');
+    if (arrow) {
+      var arrowContext = getContext(arrow);
+      if (!arrowContext) return;
       event.preventDefault();
-      select(Number(tab.dataset.footIndex));
-    });
+
+      var current = arrowContext.tabs.findIndex(function (item) {
+        return item.getAttribute('aria-pressed') === 'true' || item.classList.contains('active');
+      });
+      var step = Number(arrow.getAttribute('data-foot-step')) || 1;
+      activate(arrowContext, (current < 0 ? 0 : current) + step, true);
+    }
+  }, true);
+
+  document.addEventListener('keydown', function (event) {
+    var tab = event.target.closest && event.target.closest('#root [data-sp-foot-problems] [data-foot-index]');
+    if (!tab) return;
+
+    var context = getContext(tab);
+    if (!context) return;
+
+    var current = context.tabs.indexOf(tab);
+    var next = current;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % context.tabs.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + context.tabs.length) % context.tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = context.tabs.length - 1;
+    else return;
+
+    event.preventDefault();
+    activate(context, next, true);
+    context.tabs[next].focus();
+  }, true);
+
+  function boot() {
+    initializeAll();
+    if (window.MutationObserver && !document.documentElement.dataset.footProblemsObserver) {
+      document.documentElement.dataset.footProblemsObserver = 'true';
+      var observer = new MutationObserver(initializeAll);
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFootProblems, {
-      once: true
-    });
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {
-    initFootProblems();
+    boot();
   }
 })();
+
 
 /* 购物车交互 */
 (() => {
@@ -431,86 +517,4 @@
     });
   }, { threshold: 0.25 });
   bars.forEach((bar) => observer.observe(bar));
-})();
-
-
-/* 回到顶部按钮交互：独立于 page-shopping.js，保留原文件不变。 */
-(function () {
-  var button = document.querySelector('.sp-to-top');
-  if (!button || button.dataset.backToTopReady === 'true') return;
-  button.dataset.backToTopReady = 'true';
-
-  var threshold = 420;
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var top = window.pageYOffset || document.documentElement.scrollTop || 0;
-    button.classList.toggle('is-visible', top > threshold);
-  }
-  function requestUpdate() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(update);
-  }
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate, { passive: true });
-  button.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  update();
-})();
-
-
-
-/* Desktop product thumbnail strip arrows */
-(function () {
-  var root = document.querySelector('#root.sp-winter-boots');
-  if (!root) return;
-  var thumbs = root.querySelector('[data-sp-product-thumbs]');
-  if (!thumbs || thumbs.dataset.thumbArrowsReady === 'true') return;
-  var wrapper = thumbs.querySelector('.swiper-wrapper');
-  var prev = thumbs.querySelector('[data-sp-thumbs-prev]');
-  var next = thumbs.querySelector('[data-sp-thumbs-next]');
-  if (!wrapper || !prev || !next) return;
-  thumbs.dataset.thumbArrowsReady = 'true';
-
-  var offset = 0;
-  var step = 0;
-
-  function measure() {
-    var firstSlide = wrapper.querySelector('.swiper-slide');
-    step = firstSlide ? firstSlide.getBoundingClientRect().width + 8 : 84;
-    update();
-  }
-
-  function maxOffset() {
-    return Math.max(0, wrapper.scrollWidth - thumbs.clientWidth);
-  }
-
-  function update() {
-    var max = maxOffset();
-    offset = Math.max(0, Math.min(offset, max));
-    wrapper.style.transform = 'translate3d(' + (-offset) + 'px, 0, 0)';
-    prev.disabled = offset <= 0;
-    next.disabled = offset >= max - 1;
-    prev.setAttribute('aria-disabled', String(prev.disabled));
-    next.setAttribute('aria-disabled', String(next.disabled));
-  }
-
-  prev.addEventListener('click', function () {
-    offset -= step * 3;
-    update();
-  });
-
-  next.addEventListener('click', function () {
-    offset += step * 3;
-    update();
-  });
-
-  window.addEventListener('resize', measure, { passive: true });
-  measure();
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(measure).observe(thumbs);
-  }
 })();
