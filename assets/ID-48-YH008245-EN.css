@@ -7994,8 +7994,7 @@ body.js-drawer-open { overflow: hidden; }
     #root.sp-winter-boots .sp-winter-header__row,
     #root.sp-winter-boots .sp-winter-announcement__inner,
     #root.sp-winter-boots .sp-winter-hero__grid,
-    #root.sp-winter-boots .sp-winter-foot-problems__inner,
-    #root.sp-winter-boots .sp-winter-gallery__track {
+    #root.sp-winter-boots .sp-winter-foot-problems__inner {
       width: calc(100% - 32px);
     }
 
@@ -8038,6 +8037,26 @@ body.js-drawer-open { overflow: hidden; }
 
     #root.sp-winter-boots .sp-winter-gallery__track {
       grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    /* Mobile gallery spans the full viewport; slides remain horizontally scrollable */
+    #root.sp-winter-boots .sp-winter-gallery__track {
+      box-sizing: border-box;
+      display: block;
+      width: 100vw;
+      max-width: none;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      padding-inline: 15px;
+      overflow: hidden;
+    }
+
+    #root.sp-winter-boots .sp-winter-gallery__track .swiper-wrapper {
+      display: flex;
+      flex-wrap: nowrap;
+      width: max-content;
+      min-width: max-content;
+      max-width: none;
     }
   
 
