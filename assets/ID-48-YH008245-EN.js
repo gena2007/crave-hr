@@ -1,10 +1,12 @@
-/* 公告栏倒计时：保留 30 小时 duration，使用秒数递减 */
+/* 公告栏倒计时：时长从 Liquid 的 data-countdown-hours 读取 */
 (function () {
   var bar = document.querySelector('#root [data-sp-announcement]');
   if (!bar || bar.dataset.timerReady === 'true') return;
 
-  var duration = 13 * 60 * 60 * 1000 * 1;
-  var remaining = Math.floor(duration / 1000);
+  var countdownHours = Number(bar.dataset.countdownHours);
+  if (!Number.isFinite(countdownHours) || countdownHours <= 0) return;
+
+  var remaining = Math.floor(countdownHours * 60 * 60);
 
   var fields = {};
   bar.querySelectorAll('[data-sp-time]').forEach(function (el) {
@@ -517,4 +519,36 @@
     });
   }, { threshold: 0.25 });
   bars.forEach((bar) => observer.observe(bar));
+})();
+
+
+/* Back-to-top button: show after scrolling and return smoothly to page top. */
+(function () {
+  function initBackToTop() {
+    var button = document.querySelector('button.sp-to-top');
+    if (!button || button.dataset.spBackToTopReady === 'true') return;
+
+    button.dataset.spBackToTopReady = 'true';
+
+    function updateVisibility() {
+      button.classList.toggle('is-visible', window.scrollY > 400);
+    }
+
+    button.addEventListener('click', function () {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    });
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('pageshow', updateVisibility);
+    updateVisibility();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBackToTop, { once: true });
+  } else {
+    initBackToTop();
+  }
 })();
