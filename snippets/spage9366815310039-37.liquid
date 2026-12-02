@@ -595,8 +595,12 @@
           after:https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-problem1-2.webp?v=1795779151 {% endcomment %}
           {%- assign sp_foot_before = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-problem' | append: '-1.webp?v=1795779151' -%}
           {%- assign sp_foot_after  = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-problem' | append: '-2.webp?v=1795779151' -%}
-          {%- assign sp_foot_mobile_before = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-mbproblem' | append: '-1.webp?v=1796174129' -%}
-          {%- assign sp_foot_mobile_after = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-mbproblem' | append: '-2.webp?v=1796174129' -%}
+          {%- assign sp_foot_mobile_version = '1796174129' -%}
+          {%- if forloop.first -%}
+            {%- assign sp_foot_mobile_version = '1796192520' -%}
+          {%- endif -%}
+          {%- assign sp_foot_mobile_before = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-mbproblem' | append: '-1.webp?v=' | append: sp_foot_mobile_version -%}
+          {%- assign sp_foot_mobile_after = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-mbproblem' | append: '-2.webp?v=' | append: sp_foot_mobile_version -%}
           <div class="sp-winter-foot-problems__pair" id="sp-foot-panel-{{ forloop.index0 }}" data-foot-panel{% unless forloop.first %} hidden{% endunless %}>
             <figure class="sp-winter-foot-problems__figure">
               <figcaption class="sp-winter-foot-problems__label">BEFORE</figcaption>
