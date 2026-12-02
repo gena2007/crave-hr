@@ -113,19 +113,56 @@
   <div class="sp-winter-product__options">
   {%- unless product.has_only_default_variant -%}
     {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign displayname = ''
+        case forloop.index
+          when 1
+            assign displayname = 'Color'
+          when 2
+            assign displayname = 'Size'
+          else
+            assign displayname = option.name
+        endcase
+
+        assign selected_value = option.selected_value | default: option.values.first
+        assign selected_display_index = 0
+        for source_value in option.values
+          if source_value == selected_value
+            assign selected_display_index = forloop.index
+            break
+          endif
+        endfor
+
+        assign selected_displayname = selected_value
+        if forloop.index == 1
+          case selected_display_index
+            when 1
+              assign selected_displayname = 'Brown'
+            when 2
+              assign selected_displayname = 'Dark Gray'
+            when 3
+              assign selected_displayname = 'Blue-Gray'
+            when 4
+              assign selected_displayname = 'Red'
+            when 5
+              assign selected_displayname = 'Green'
+          endcase
+        endif
+      -%}
       <div class="js-option-heading">
         <div class="option-title">
-          {{ option.name | escape | capitalize }}:
+          {{ displayname | escape }}:
           <span class="js-option-current" data-sp-option-current="{{ forloop.index0 }}">
-              {{- option.selected_value | default: option.values.first | escape -}}
-            </span>
+            {{- selected_displayname | escape -}}
+          </span>
         </div>
       </div>
       <div
         class="js-opt-group"
         data-option-index="{{ forloop.index0 }}"
-        data-option-name="{{ option.name | escape }}"
+        data-option-name="{{ displayname | escape }}"
       >
+        {%- assign option_index = forloop.index -%}
         {%- for value in option.values -%}
           {%- liquid
             assign is_active = false
@@ -134,11 +171,28 @@
             elsif option.selected_value == blank and forloop.first
               assign is_active = true
             endif
+
+            assign value_displayname = value
+            if option_index == 1
+              case forloop.index
+                when 1
+                  assign value_displayname = 'Brown'
+                when 2
+                  assign value_displayname = 'Dark Gray'
+                when 3
+                  assign value_displayname = 'Blue-Gray'
+                when 4
+                  assign value_displayname = 'Red'
+                when 5
+                  assign value_displayname = 'Green'
+              endcase
+            endif
           -%}
           <button
             type="button"
             class="js-option{% if is_active %} active{% endif %}{% if option.position == 1 %} js-option-swatch{% endif %}"
             data-val="{{ value | escape }}"
+            data-display-val="{{ value_displayname | escape }}"
             data-option-position="{{ option.position }}"
           >
             {%- if option.position == 1 -%}
@@ -148,12 +202,12 @@
                   src="{{ option_variant.featured_image | image_url: width: 160 }}"
                   alt="{{ value | escape }}"
                 />
-                <span class="visually-hidden">{{ value | escape }}</span>
+                <span class="visually-hidden">{{ value_displayname | escape }}</span>
               {%- else -%}
-                {{ value | escape }}
+                {{ value_displayname | escape }}
               {%- endif -%}
             {%- else -%}
-              {{ value | escape }}
+              {{ value_displayname | escape }}
             {%- endif -%}
           </button>
         {%- endfor -%}
@@ -1131,6 +1185,40 @@
           <span>Order today, estimated delivery: November 20 – November 24</span>
         </p>
         {{ sp_product_variant_module }}
+        <script>
+          (() => {
+            const root = document.querySelector('#root.sp-winter-boots');
+            if (!root) return;
+
+            const syncDisplayNames = () => {
+              root.querySelectorAll('.js-opt-group').forEach((group) => {
+                const activeOption = group.querySelector('.js-option.active');
+                const optionIndex = group.dataset.optionIndex;
+                const currentLabel = root.querySelector(
+                  `[data-sp-option-current="${optionIndex}"]`
+                );
+
+                if (activeOption && currentLabel) {
+                  currentLabel.textContent =
+                    activeOption.dataset.displayVal ||
+                    activeOption.dataset.val ||
+                    '';
+                }
+              });
+            };
+
+            syncDisplayNames();
+
+            const observer = new MutationObserver(syncDisplayNames);
+            root.querySelectorAll('.js-opt-group').forEach((group) => {
+              observer.observe(group, {
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['class']
+              });
+            });
+          })();
+        </script>
         <div class="sp-winter-product__quantity">
           <label for="sp-product-quantity">Quantity</label>
           <div class="sp-winter-product__stepper">
@@ -1347,8 +1435,25 @@
             >
               <option value="" selected>{{ option.name | escape }}</option>
               {%- for value in option.values -%}
+                {%- liquid
+                  assign select_display_value = value
+                  if forloop.parentloop.index == 1
+                    case forloop.index
+                      when 1
+                        assign select_display_value = 'Brown'
+                      when 2
+                        assign select_display_value = 'Dark Gray'
+                      when 3
+                        assign select_display_value = 'Blue-Gray'
+                      when 4
+                        assign select_display_value = 'Red'
+                      when 5
+                        assign select_display_value = 'Green'
+                    endcase
+                  endif
+                -%}
                 <option value="{{ value | escape }}">
-                  {{- value | escape -}}
+                  {{- select_display_value | escape -}}
                 </option>
               {%- endfor -%}
             </select>
