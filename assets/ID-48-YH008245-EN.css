@@ -4500,6 +4500,7 @@ box-sizing: border-box;
   #root .sp-winter-pain-point__cta,
   #root .sp-winter-steady__cta,
   #root .sp-winter-study__cta,
+  #root .sp-winter-product__actions .js-buy-now,
   #root .sp-winter-bottom-offer__cta {
     transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
     animation: heartbeat 3s ease-in-out infinite both;
@@ -4962,7 +4963,6 @@ box-sizing: border-box;
 
 #root .sp-winter-product__actions .js-buy-now {
   font-size: clamp(20px, calc(22.32px + 0.39vw), 28px);
-    animation: heartbeat 3s ease-in-out infinite both;
   }
 
 #root .sp-winter-product__actions button {
@@ -8338,7 +8338,6 @@ body.js-drawer-open { overflow: hidden; }
 
     #root .sp-winter-product__actions .js-buy-now {
       height: 50px;
-    animation: heartbeat 3s ease-in-out infinite both;
   }
 
     #root .sp-winter-product__actions .js-add-cart {
