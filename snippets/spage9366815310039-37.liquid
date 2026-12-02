@@ -139,9 +139,9 @@
             when 1
               assign selected_displayname = 'Brown'
             when 2
-              assign selected_displayname = 'Dark Gray'
-            when 3
               assign selected_displayname = 'Blue-Gray'
+            when 3
+              assign selected_displayname = 'Dark Gray'
             when 4
               assign selected_displayname = 'Red'
             when 5
@@ -178,9 +178,9 @@
                 when 1
                   assign value_displayname = 'Brown'
                 when 2
-                  assign value_displayname = 'Dark Gray'
-                when 3
                   assign value_displayname = 'Blue-Gray'
+                when 3
+                  assign value_displayname = 'Dark Gray'
                 when 4
                   assign value_displayname = 'Red'
                 when 5
@@ -436,7 +436,7 @@
       </nav>
       <div class="sp-winter-header__actions">
         <button class="sph__cart js-cart" type="button" aria-label="Open cart">
-          <img class="sp-winter-header__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-cart-icon.png?v=1796000994" alt="" aria-hidden="true" data-sp-icon="cart"><span class="sp-winter-header__cart-label">CART</span><span class="sph__cart-count js-cardNum{% if cart.item_count < 1 %} sp-gray{% endif %}">
+          <img class="sp-winter-header__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-cart-icon.png?v=1796000994" alt="" aria-hidden="true" data-sp-icon="cart" /><span class="sp-winter-header__cart-label">CART</span><span class="sph__cart-count js-cardNum{% if cart.item_count < 1 %} sp-gray{% endif %}">
             {{- cart.item_count -}}
           </span>
         </button>
