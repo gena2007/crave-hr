@@ -8201,7 +8201,7 @@ body.js-drawer-open { overflow: hidden; }
 
     #root .sp-winter-product__options .js-option-swatch img {
       width: 100%;
-      height: 100%;
+      height: 95%;
       object-fit: contain;
       display: block;
       max-width: 100%;
