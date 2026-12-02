@@ -116,8 +116,17 @@
     }
   }
 
-  @keyframes heartbeat {
+  @keyframes heartbeat-bottombar {     /* 加购按钮心跳动画 */
+    0%, 94%, 100% { transform: scale(1); }
+    3% { transform: scale(var(--heartbeat-pulse, 1.06)); }
+    6% { transform: scale(0.96); }
+    9% { transform: scale(var(--heartbeat-peak, 1.09)); }
+    12% { transform: scale(0.98); }
+    15% { transform: scale(var(--heartbeat-pulse, 1.06)); }
+    18%, 91% { transform: scale(1); }
+  }
 
+  @keyframes heartbeat {
     0%,
     18%,
     91%,
@@ -362,7 +371,7 @@
   font-weight: 900;
   cursor: pointer;
   transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
-  animation: heartbeat 3s ease-in-out infinite both;
+  animation: heartbeat-bottombar 3s ease-in-out infinite both;
 }
 
  .sp-fixed-purchase__buy:hover {
