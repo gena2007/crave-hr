@@ -1149,7 +1149,7 @@ box-sizing: border-box;
     margin: 13px 0 0;
     font-weight: 600;
     color: #000000;
-    
+    padding-left: 10px;
   }
 
 
@@ -1170,8 +1170,7 @@ box-sizing: border-box;
 
   #root .sp-winter-hero .sp-winter-hero__stock {
     margin: 0;
-    gap: 4px;
-    
+    gap: 8px;
     font-weight: 600;
     justify-content: flex-start;
   }
@@ -1185,14 +1184,6 @@ box-sizing: border-box;
     margin-right: 4px;
   }
 
-  #root .sp-winter-hero .sp-winter-hero__meter {
-    gap: 2px;
-  }
-
-  #root .sp-winter-hero .sp-winter-hero__meter span {
-    width: 9px;
-    height: 9px;
-  }
 
   #root .sp-winter-hero .sp-winter-hero__level {
     color: #E71515;
@@ -1278,8 +1269,8 @@ box-sizing: border-box;
   }
 
   #root .sp-winter-hero .sp-winter-hero__meter span {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
   }
 
   #root .sp-winter-hero__testimonial img {
@@ -1308,7 +1299,7 @@ box-sizing: border-box;
     }
 
     #root .sp-winter-hero__shipping {
-      padding-right: 28px;
+      padding-right: 32px;
       border-right: 1px solid #aaa;
     }
   }
@@ -8814,18 +8805,5 @@ body.js-drawer-open { overflow: hidden; }
   .sp-cart-drawer__remove,
   .sp-page-cart-drawer__checkout {
     transition: none !important;
-  }
-}
-
-/* Hero availability matches CTA width */
-#root .sp-winter-hero .sp-winter-hero__availability {
-  box-sizing: border-box;
-  width: 499px;
-  max-width: 100%;
-}
-
-@media (max-width: 768px) {
-  #root .sp-winter-hero .sp-winter-hero__availability {
-    width: 100%;
   }
 }
