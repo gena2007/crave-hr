@@ -1,3 +1,4 @@
+{{ 'ID-48-YH008245-EN.css' | asset_url | stylesheet_tag }}
 <link
   rel="preload"
   as="image"
@@ -59,7 +60,6 @@
     }
   }
 </style>
-{{ 'ID-48-YH008245-EN.css' | asset_url | stylesheet_tag }}
 
 {% comment %} 产品对比表图标 {% endcomment %}
 {%- capture sp_op_right_icon -%}
@@ -486,13 +486,11 @@
           <li>{{ sp_right_icon }}<span><strong>Roomy Toe Box:</strong>&nbsp;Prevents reinjury and reduces toe pressure.</span></li>
         </ul>
         <p class="sp-winter-hero__guarantee">30-day money-back guarantee. Over 217,013 sold.</p>
-        {% comment %} CTA 直接输出，不再使用 capture；保留折扣 JS 绑定 {% endcomment %}
         <a class="sp-winter-hero__cta" href="#shopping"><span>GET <span class="js-bind-discount-percent">50%</span> OFF TODAY ONLY!</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="white"/><path d="M7 14h13m-6-6 6 6-6 6" fill="none" stroke="#199719" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="sp-winter-hero__availability">
           <span class="sp-winter-hero__shipping">{{ product.metafields.custom.hero_shipping_text.value | default: 'Ships Tomorrow' | escape }}</span>
           {{ sp_stock_module }}
         </div>
-        {% comment %} 首屏评价：静态文案；上线前请核实评价及验证状态。 {% endcomment %}
         <article class="sp-winter-hero__testimonial">
           <img
             src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-speciallist.png?v=1796116665"
@@ -532,7 +530,6 @@
     https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-custom10.webp?v=1795776451'
     | split: ','
   -%}
-  {%- comment -%} The gallery uses dynamically generated external CDN URLs, so keep the manual image preloads and scope-disable AssetPreload for this block only. {%- endcomment -%}
   {% # theme-check-disable AssetPreload %}
   {%- for sp_37_gallery_media in sp_37_gallery_images limit: 4 -%}
     {%- assign sp_37_gallery_preload_image = sp_37_gallery_media | strip -%}
@@ -703,8 +700,6 @@
       <div class="sp-winter-pain-point__solution">
         <h2 >DON'T WORRY, WE'VE FOUND THE SOLUTION!</h2>
         <p class="sp-winter-pain-point__subtitle">Targeted Support For 20+ Foot And Mobility Concerns</p>
-        {%- assign sp_concern_icons = "solution1:1796002094, solution2:1796001989, solution3:1796001989, solution4:1796001989, solution5:1796001989, solution6:1796001989, solution7:1796001989, solution8:1796001989, solution9:1796001989, solution10:1796001989, solution11:1796001989" | split: ", " -%}
-        {%- assign sp_concern_names = "Foot Pain, Plantar Fasciitis, Diabetes, Bunions, Flat Feet, Wide Feet, Arthritis, Swollen Feet, Overpronation, Knee Pain, Sensitive Feet" | split: ", " -%}
         <ul class="sp-winter-pain-point__concerns" role="list">
           <li><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution1.png?v=1796002094&width=110" srcset="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution1.png?v=1796002094&width=60 60w, https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution1.png?v=1796002094&width=80 80w, https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution1.png?v=1796002094&width=110 110w, https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution1.png?v=1796002094&width=160 160w, https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution1.png?v=1796002094&width=220 220w" sizes="(max-width: 768px) 56px, 110px" width="110" height="110" loading="lazy" decoding="async" alt=""><span>Foot Pain</span></li>
           <li><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution2.png?v=1796001989&width=110" srcset="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution2.png?v=1796001989&width=60 60w, https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution2.png?v=1796001989&width=80 80w, https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution2.png?v=1796001989&width=110 110w, https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution2.png?v=1796001989&width=160 160w, https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-solution2.png?v=1796001989&width=220 220w" sizes="(max-width: 768px) 56px, 110px" width="110" height="110" loading="lazy" decoding="async" alt=""><span>Plantar Fasciitis</span></li>
@@ -835,7 +830,6 @@
           <p >It's such a lovely surprise: thoughtful, supportive orthopedic comfort, tucked inside a&nbsp;<strong>chic, easy leather boot</strong>&nbsp;made; for your daily adventures.</p>
         </div>
       </article>
-      {% comment %} 04 使用体验 {% endcomment %}
       <article class="sp-winter-steady__card sp-winter-steady__card--reverse sp-winter-steady__card--results">
         <div class="sp-winter-steady__media">
           <video class="js-lazy-video" muted loop playsinline webkit-playsinline preload="none" width="800" height="800" poster="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-results-poster.webp?v=1796012770" aria-label="Foot comfort demonstration">
@@ -897,11 +891,9 @@
         </div>
       </div>
     </div>
-    {% comment %} 02 产品对比表：发布前核实各项对比依据 {% endcomment %}
     <div class="sp-winter-study__comparison">
       <h2 class="sp-winter-study__title" id="sp-study-comparison-title">Stop Tolerating Bunion Pain From Ordinary Boots</h2>
       <p class="sp-winter-study__desc">Plenty of stylish options look great, yet their narrow, generic build leaves your feet throbbing.</p>
-      {% comment %} 图片表头与对比表共用同一个高亮列外框 {% endcomment %}
       <div class="sp-winter-study__table-frame">
         <div class="sp-winter-study__table-head" aria-hidden="true">
           <div></div>
@@ -927,7 +919,6 @@
         </div>
       </div>
     </div>
-    {% comment %} 03 购买操作区 {% endcomment %}
     <div class="sp-winter-study__offer">
       <a class="sp-winter-study__cta" href="#shopping">
         <span class="sp-winter-study__discount">
@@ -948,7 +939,7 @@
 </section>
 
 
-{% comment %} 评论展示：截图文案供设计预览；上线前核实评论、评分和验证状态 {% endcomment %}
+{% comment %} 评论展示 {% endcomment %}
 <section class="sp-winter-reviews reveal-on-scroll" id="reviews" aria-labelledby="sp-winter-reviews-title">
   <div class="sp-winter-container">
     <header class="sp-winter-reviews__heading">
@@ -1108,7 +1099,7 @@
   </div>
 </section>
 
-{% comment %} 尺码表：PC 双列 / 移动端纵向排列 {% endcomment %}
+{% comment %} 尺码表 {% endcomment %}
 <section class="sp-size-module reveal-on-scroll" id="size" aria-labelledby="sp-size-title">
   <div class="sp-size-module__inner">
     <h2 class="sp-size-module__title" id="sp-size-title">Size Chart</h2>
@@ -1151,9 +1142,8 @@
   </div>
 </section>
   
-  {% comment %} 产品购买模块：保留 Liquid 商品数据及业务类名 {% endcomment %}
+  {% comment %} 产品购买模块 {% endcomment %}
   <section id="shopping" class="sp-winter-product reveal-on-scroll" aria-labelledby="sp-winter-product-title">
-    {%- assign sp_variant = product.selected_or_first_available_variant -%}
     <div class="sp-winter-container sp-winter-product__grid">
       <div class="sp-winter-product__media">
         {{ sp_product_image_module }}
@@ -1231,7 +1221,6 @@
             <button type="button" class="js-add" aria-label="Increase quantity">+</button>
           </div>
         </div>
-        {% comment %} 静态营销库存展示：修改 --sp-stock-progress 即可调整进度条；实际可售状态仍由购买逻辑校验 {% endcomment %}
         <div class="sp-winter-product__availability" data-sp-product-availability style="--sp-stock-progress: 98%;">
           <span class="sp-winter-product__flame" aria-hidden="true">
             <img
@@ -1239,7 +1228,7 @@
               alt=""
               loading="lazy"
               decoding="async"
-            >
+            />
           </span>
           <div class="sp-winter-product__sold-copy"><span>Selling Fast!</span><span><strong>89,931</strong> Pairs Already Sold</span></div>
           <strong class="sp-winter-product__remaining">Only 18 Pairs Left!</strong>
@@ -1252,7 +1241,6 @@
         <p class="sp-winter-product__error" role="alert" hidden></p>
       </div>
     </div>
-    {% comment %} 四项服务保障：图片替换为 Shopify Files 正式素材 {% endcomment %}
     <div class="sp-winter-container sp-winter-product__assurances" role="list">
       <div class="sp-winter-product__assurance" role="listitem">
         <img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-delivery.png?v=1795771283" width="110" height="110" loading="lazy" decoding="async" alt="">
@@ -1284,8 +1272,6 @@
       </div>
     </div>
   </section>
-  {% comment %} 商品数量及购买：独立处理本模块，避免与旧购买监听重复提交 {% endcomment %}
-  
 
   {% comment %} FAQ {% endcomment %}
   <section class="sp-faq reveal-on-scroll" id="faq" aria-labelledby="sp-faq-title">
