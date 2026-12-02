@@ -259,7 +259,10 @@
     return Number(qty.value);
   };
   const update = () => {
-    section.querySelectorAll('.js-opt-group').forEach(g => { const label = section.querySelector(`[data-sp-option-current="${g.dataset.optionIndex}"]`); if (label) label.textContent = g.querySelector('.js-option.active')?.dataset.val || ''; });
+    section.querySelectorAll('.js-opt-group').forEach(g => { const label = section.querySelector(`[data-sp-option-current="${g.dataset.optionIndex}"]`); if (label) {
+      const activeOption = g.querySelector('.js-option.active');
+      label.textContent = activeOption?.dataset.displayVal || activeOption?.dataset.val || '';
+    } });
     // 尺码低库存角标：依据当前颜色及其他选项对应的真实库存，不写死尺码。
     const groups = [...section.querySelectorAll('.js-opt-group')];
     const values = groups.map(g => g.querySelector('.js-option.active')?.dataset.val);
