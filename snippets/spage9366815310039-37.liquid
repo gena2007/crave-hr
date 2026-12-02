@@ -28,6 +28,37 @@
   href="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-user.webp?v=1796001312"
   fetchpriority="high"
 >
+<style>
+  :root {
+    --btn-order-color:linear-gradient(90deg, #F58625 0%, #F52525 100%),#F58625;
+  }
+  .has-main-content-zoom #MainContent {
+    zoom: 1;
+  }
+  /* 视口渐出动画：进入视口后由 page-shopping.js 添加 is-visible */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+  }
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  @media (max-width: 1080px) {
+    .has-main-content-zoom #MainContent {
+      zoom: 1;
+    }
+  }
+</style>
 {{ 'ID-48-YH008245-EN.css' | asset_url | stylesheet_tag }}
 
 {% comment %} 产品对比表图标 {% endcomment %}
@@ -116,7 +147,7 @@
                 <img
                   src="{{ option_variant.featured_image | image_url: width: 160 }}"
                   alt="{{ value | escape }}"
-                >
+                />
                 <span class="visually-hidden">{{ value | escape }}</span>
               {%- else -%}
                 {{ value | escape }}
@@ -355,7 +386,7 @@
             {{- cart.item_count -}}
           </span>
         </button>
-        <a class="sp-winter-header__order" href="#shopping">ORDER NOW</a>
+        <a class="sp-winter-header__order" href="#shopping">BUY NOW</a>
         <button class="sp-winter-header__toggle js-header-menu-btn" type="button" aria-label="Open menu" aria-controls="sp-winter-header-menu" aria-expanded="false">
           <svg class="sp-winter-header__icon sp-menu-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" fill="none" stroke="currentColor" stroke-width="3"/></svg>
           <svg class="sp-winter-header__icon sp-menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg>
@@ -428,9 +459,9 @@
 
   <section class="sp-winter-trust" aria-label="Shopping benefits">
     <div class="sp-winter-container sp-winter-trust__grid">
-      <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-back.webp?v=1796001346" alt="" aria-hidden="true" data-sp-icon="money-back"><div><h2 >30-Day Money Back</h2><p >We're confident you'll love it—try it risk-free for 30 days or request a full refund.</p></div></article>
-      <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-worldwide.webp?v=1796001257" alt="" aria-hidden="true" data-sp-icon="shipping"><div><h2 >Tracked Worldwide Shipping</h2><p >Every order includes real-time tracking and insurance against loss or theft in transit.</p></div></article>
-      <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-user.webp?v=1796001312" alt="" aria-hidden="true" data-sp-icon="real-users"><div><h2 >Powered By Real Users</h2><p >Real-user experience drives our development and testing to create the ultimate solution.</p></div></article>
+      <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-back.webp?v=1796001346" alt="" aria-hidden="true" data-sp-icon="money-back" /><div><h2 >30-Day Money Back</h2><p >We're confident you'll love it—try it risk-free for 30 days or request a full refund.</p></div></article>
+      <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-worldwide.webp?v=1796001257" alt="" aria-hidden="true" data-sp-icon="shipping" /><div><h2 >Tracked Worldwide Shipping</h2><p >Every order includes real-time tracking and insurance against loss or theft in transit.</p></div></article>
+      <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-user.webp?v=1796001312" alt="" aria-hidden="true" data-sp-icon="real-users" /><div><h2 >Powered By Real Users</h2><p >Real-user experience drives our development and testing to create the ultimate solution.</p></div></article>
     </div>
   </section>
 
@@ -447,6 +478,23 @@
     https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-custom10.webp?v=1795776451'
     | split: ','
   -%}
+  {%- comment -%} The gallery uses dynamically generated external CDN URLs, so keep the manual image preloads and scope-disable AssetPreload for this block only. {%- endcomment -%}
+  {% # theme-check-disable AssetPreload %}
+  {%- for sp_37_gallery_media in sp_37_gallery_images limit: 4 -%}
+    {%- assign sp_37_gallery_preload_image = sp_37_gallery_media | strip -%}
+    <link
+      rel="preload"
+      as="image"
+      href="{{ sp_37_gallery_preload_image | escape | append: '&width=250' }}"
+      imagesrcset="{{ sp_37_gallery_preload_image | escape | append: '&width=200' }} 200w,
+                   {{ sp_37_gallery_preload_image | escape | append: '&width=300' }} 300w,
+                   {{ sp_37_gallery_preload_image | escape | append: '&width=400' }} 400w,
+                   {{ sp_37_gallery_preload_image | escape | append: '&width=500' }} 500w"
+      imagesizes="(max-width: 768px) 110px, 250px"
+    >
+  {%- endfor -%}
+  {% # theme-check-enable AssetPreload %}
+
   <section class="sp-winter-gallery" aria-labelledby="sp-winter-gallery-title">
     <h2 class="sp-winter-gallery__title" id="sp-winter-gallery-title">Join Thousands Of Happy Customers!</h2>
 
@@ -463,7 +511,8 @@
                       {{ sp_37_gallery_image | escape | append: '&width=300' }} 300w,
                       {{ sp_37_gallery_image | escape | append: '&width=400' }} 400w,
                       {{ sp_37_gallery_image | escape | append: '&width=500' }} 500w"
-              loading="lazy"
+              loading="{% if forloop.index <= 4 %}eager{% else %}lazy{% endif %}"
+              fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
               decoding="async"
               draggable="false"
               width="250"
@@ -492,39 +541,51 @@
           after:https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-problem1-2.webp?v=1795779151 {% endcomment %}
           {%- assign sp_foot_before = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-problem' | append: '-1.webp?v=1795779151' -%}
           {%- assign sp_foot_after  = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-problem' | append: '-2.webp?v=1795779151' -%}
+          {%- assign sp_foot_mobile_before = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-mbproblem' | append: '-1.webp?v=1796174129' -%}
+          {%- assign sp_foot_mobile_after = forloop.index | prepend: 'https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-foot-mbproblem' | append: '-2.webp?v=1796174129' -%}
           <div class="sp-winter-foot-problems__pair" id="sp-foot-panel-{{ forloop.index0 }}" data-foot-panel{% unless forloop.first %} hidden{% endunless %}>
             <figure class="sp-winter-foot-problems__figure">
               <figcaption class="sp-winter-foot-problems__label">BEFORE</figcaption>
-              <img
-                class="sp-winter-foot-problems__image"
-                {% if forloop.first %}src{% else %}data-src{% endif %}="{{ sp_foot_before | escape }}&width=550"
-                {% if forloop.first %}srcset{% else %}data-srcset{% endif %}="{{ sp_foot_before | escape }}&width=400 400w,
-                        {{ sp_foot_before | escape }}&width=500 500w,
-                        {{ sp_foot_before | escape }}&width=600 600w,
-                        {{ sp_foot_before | escape }}&width=800 800w,
-                        {{ sp_foot_before | escape }}&width=1000 1000w,
-                        {{ sp_foot_before | escape }}&width=1100 1100w"
-                sizes="(max-width: 768px) 345px, 550px"
-                alt="{{ sp_foot_names[forloop.index0] | escape }} — before illustration"
-                width="550" height="550"
-                loading="lazy" decoding="async" fetchpriority="low">
+              <picture>
+                <source
+                  media="(max-width: 768px)"
+                  srcset="{{ sp_foot_mobile_before | escape }}&width=500 500w,
+                          {{ sp_foot_mobile_before | escape }}&width=600 600w,
+                          {{ sp_foot_mobile_before | escape }}&width=800 800w"
+                  sizes="calc(100vw - 30px)">
+                <img
+                  class="sp-winter-foot-problems__image"
+                  {% if forloop.first %}src{% else %}data-src{% endif %}="{{ sp_foot_before | escape }}&width=800"
+                  {% if forloop.first %}srcset{% else %}data-srcset{% endif %}="{{ sp_foot_before | escape }}&width=600 600w,
+                          {{ sp_foot_before | escape }}&width=800 800w,
+                          {{ sp_foot_before | escape }}&width=1000 1000w"
+                  sizes="550px"
+                  alt="{{ sp_foot_names[forloop.index0] | escape }} — before illustration"
+                  width="550" height="550"
+                  loading="lazy" decoding="async" fetchpriority="low">
+              </picture>
             </figure>
 
             <figure class="sp-winter-foot-problems__figure sp-winter-foot-problems__figure--after">
               <figcaption class="sp-winter-foot-problems__label">AFTER</figcaption>
-              <img
-                class="sp-winter-foot-problems__image"
-                {% if forloop.first %}src{% else %}data-src{% endif %}="{{ sp_foot_after | escape }}&width=550"
-                {% if forloop.first %}srcset{% else %}data-srcset{% endif %}="{{ sp_foot_after | escape }}&width=400 400w,
-                        {{ sp_foot_after | escape }}&width=500 500w,
-                        {{ sp_foot_after | escape }}&width=600 600w,
-                        {{ sp_foot_after | escape }}&width=800 800w,
-                        {{ sp_foot_after | escape }}&width=1000 1000w,
-                        {{ sp_foot_after | escape }}&width=1100 1100w"
-                sizes="(max-width: 768px) 345px, 550px"
-                alt="{{ sp_foot_names[forloop.index0] | escape }} — after illustration"
-                width="550" height="550"
-                loading="lazy" decoding="async" fetchpriority="low">
+              <picture>
+                <source
+                  media="(max-width: 768px)"
+                  srcset="{{ sp_foot_mobile_after | escape }}&width=500 500w,
+                          {{ sp_foot_mobile_after | escape }}&width=600 600w,
+                          {{ sp_foot_mobile_after | escape }}&width=800 800w"
+                  sizes="100vw">
+                <img
+                  class="sp-winter-foot-problems__image"
+                  {% if forloop.first %}src{% else %}data-src{% endif %}="{{ sp_foot_after | escape }}&width=800"
+                  {% if forloop.first %}srcset{% else %}data-srcset{% endif %}="{{ sp_foot_after | escape }}&width=600 600w,
+                          {{ sp_foot_after | escape }}&width=800 800w,
+                          {{ sp_foot_after | escape }}&width=1000 1000w"
+                  sizes="550px"
+                  alt="{{ sp_foot_names[forloop.index0] | escape }} — after illustration"
+                  width="550" height="550"
+                  loading="lazy" decoding="async" fetchpriority="low">
+              </picture>
             </figure>
 
             <span class="sp-winter-foot-problems__down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4l10 6 10-6-10 18z" fill="currentColor"/></svg></span>
@@ -720,6 +781,7 @@
       <article class="sp-winter-steady__card sp-winter-steady__card--reverse sp-winter-steady__card--results">
         <div class="sp-winter-steady__media">
           <video class="js-lazy-video" muted loop playsinline webkit-playsinline preload="none" width="800" height="800" poster="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-results-poster.webp?v=1796012770" aria-label="Foot comfort demonstration">
+            <source media="(max-width: 768px)" data-src="https://cdn.shopify.com/videos/c/o/v/c8d307c2a7744e1ebf8fabcd35570fa7.mp4" type="video/mp4">
             <source data-src="https://cdn.shopify.com/videos/c/o/v/2f2c0913c0bb4b9aa977709a7c0e3aa7.mp4" type="video/mp4">
           </video>
         </div>
@@ -728,7 +790,7 @@
           <p >These leather orthopedic women's boots start working from your very first wear. One wear won't fix your foot issues completely, but&nbsp;<strong>most people feel softer, less tender feet within 12 minutes of putting them on.</strong></p>
           <p >Most users report foot pain eases within&nbsp;<strong>1–2 weeks</strong>&nbsp;of regular use. Around&nbsp;<strong>30 days</strong>&nbsp;in, sore, strained feet start to feel more stable and comfortable. With consistent daily wear for&nbsp;<strong>90 days or longer</strong>, your foot structure and arch support keep improving, helping you move with less strain, just like your feet used to feel years ago.</p>
           <div class="sp-winter-steady__offer">
-            <a class="sp-winter-steady__cta" href="#shopping">GET <span class="js-bind-discount-percent">50%</span> OFF TODAY ONLY! <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="m13 8 8 8-8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="sp-winter-steady__cta" href="#shopping"><span class="sp-winter-steady__cta-text">GET&nbsp;<span class="js-bind-discount-percent">50%</span>&nbsp;OFF TODAY ONLY!</span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="m13 8 8 8-8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <p class="sp-winter-steady__cod">CASH ON DELIVERY</p>
             <p class="sp-winter-steady__note"><img class="sp-winter-steady__note-icon common-mb--hide" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-note.png?v=1796034982" width="20" height="20" loading="lazy" decoding="async" alt=""><span class="sp-winter-steady__note-copy"><strong>Note:</strong> <span>This item is not available on Amazon or eBay</span></span></p>
           </div>
@@ -816,7 +878,13 @@
         </span>
         <span class="sp-winter-study__cta-text">GET&nbsp;<span class="js-bind-discount-percent">50%</span>&nbsp;OFF TODAY ONLY!</span><svg class="sp-winter-study__arrow" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" stroke="currentColor"/><path d="m11 7 7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="sp-winter-study__promo"><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-fire-icon.png?v=1796030480" alt="" width="40" decoding="async" /> Order now and get an <strong>amazing&nbsp;<span class="js-bind-discount-percent">50%</span>&nbsp;off.</strong></p>
-      <p class="sp-winter-study__hurry"><img class="sp-winter-study__hurry-icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-time-icon.webp?v=1796021906" width="20" height="20" loading="lazy" decoding="async" alt=""><span>Hurry now—stock is already running low!</span></p>
+      <div class="sp-winter-study__hurry">
+        <img class="sp-winter-study__hurry-icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-time-icon.webp?v=1796021906" width="20" height="20" loading="lazy" decoding="async" alt="">
+        <span class="sp-winter-study__hurry-text">Hurry now—stock is already running low!</span>
+        <span class="sp-winter-study__hurry-meter" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+      </div>
     </div>
   </div>
 </section>
@@ -828,7 +896,7 @@
     <header class="sp-winter-reviews__heading">
       <h2 class="sp-winter-reviews__title" id="sp-winter-reviews-title">Hear It From Our Customers</h2>
       <div class="sp-winter-reviews__excellent">Excellent <span class="sp-winter-reviews__stars" aria-label="5 stars">{{ sp_star5_icon }}</span></div>
-      <div class="sp-winter-reviews__rating"><span>Rated 4.8 / 5 based on 18,673 reviews on</span><span class="sp-winter-reviews__trustpilot"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="30.00006103515625" height="27.8935546875" viewBox="0 0 30.00006103515625 27.8935546875" fill="none"><path d="M30.0001 10.6606L18.5443 10.6606L15.0058 0L11.4548 10.6615L0 10.6499L9.27753 17.2445L5.72832 27.8935L15.0058 21.3096L24.2726 27.8935L20.7342 17.2445L30.0001 10.6606Z" fill="#1BBA85"/></svg> Trustpilot</span></div>
+      <div class="sp-winter-reviews__rating"><span>Rated 4.8 / 5 based on 18,673 reviews on</span><span class="sp-winter-reviews__trustpilot"><img src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/ID-48-YH008245-Trustpilot-icon.png?v=1796140595" alt="Trustpilot" width="30" height="30" loading="lazy" decoding="async">Trustpilot</span></div>
     </header>
     <div class="sp-winter-reviews__list">
       <article class="sp-winter-reviews__card">
@@ -1046,7 +1114,7 @@
       </div>
       <div class="sp-winter-product__info js-product-inner">
         <div class="sp-winter-product__heading">
-          <h2 class="sp-winter-product__title js-bind-title" id="sp-winter-product-title">{{ product.title | escape }}</h2>
+          <h2 class="sp-winter-product__title">【🎉 <span class="js-bind-discount-percent">60%</span> OFF TODAY, Don't Miss Out!】👞 Leather Orthopedic Boots with Supportive Comfort ✅ Designed to Help Relieve Foot Pain</h2>
           <div class="sp-winter-product__rating">
             <div class="sp-winter-product__stars" aria-hidden="true">{{ sp_star5_icon }}</div>
             <span>4.8/5（18,673）</span>
@@ -1234,6 +1302,96 @@
       <a class="sp-page-cart-drawer__checkout js-cart-drawer__checkout" href="{{ routes.cart_url | escape }}">Checkout</a>
     </footer>
   </aside>
+</div>
+
+{% comment %} 页面底部加购模块 {% endcomment %}
+<div class="sp-fixed-purchase-mount">
+  <section class="sp-fixed-purchase" data-sp-fixed-purchase aria-label="Quick purchase">
+    <div class="sp-fixed-purchase__inner">
+      <div class="sp-fixed-purchase__product">
+        {%- assign sp_fixed_product_image = product.selected_or_first_available_variant.featured_image
+          | default: product.featured_image
+        -%}
+        {%- if sp_fixed_product_image -%}
+          {%- assign sp_fixed_product_image_url = sp_fixed_product_image
+            | image_url: width: sp_fixed_product_image.width
+            | split: '&width='
+            | first
+          -%}
+        {%- else -%}
+          {%- assign sp_fixed_product_image_url = '' -%}
+        {%- endif -%}
+        <img
+          class="sp-fixed-purchase__image js-bind-image"
+          src="{{ sp_fixed_product_image_url }}"
+          alt="{{ product.title | escape }}"
+          width="80"
+          height="80"
+        >
+        <div class="sp-fixed-purchase__meta">
+          <p class="sp-fixed-purchase__title js-bind-title">{{ product.title }}</p>
+          <div class="sp-fixed-purchase__prices">
+            <span class="sp-fixed-purchase__price js-bind-price"></span>
+            <span class="sp-fixed-purchase__compare js-bind-compare"></span>
+          </div>
+        </div>
+      </div>
+
+      {%- unless product.has_only_default_variant -%}
+        <div class="sp-fixed-purchase__options">
+          {%- for option in product.options_with_values -%}
+            <select
+              class="sp-fixed-purchase__select js-variant-select"
+              data-option-index="{{ forloop.index0 }}"
+              aria-label="{{ option.name | escape }}"
+            >
+              <option value="" selected>{{ option.name | escape }}</option>
+              {%- for value in option.values -%}
+                <option value="{{ value | escape }}">
+                  {{- value | escape -}}
+                </option>
+              {%- endfor -%}
+            </select>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+
+      <div class="sp-fixed-purchase__actions">
+        <div class="sp-fixed-purchase__qty" aria-label="Quantity">
+          <button class="js-reduce" type="button" aria-label="Decrease quantity">−</button>
+          <input
+            class="js-calcNumber"
+            type="number"
+            min="1"
+            max="200"
+            value="1"
+            inputmode="numeric"
+            aria-label="Quantity"
+          >
+          <button class="js-add" type="button" aria-label="Increase quantity">+</button>
+        </div>
+
+        <button
+          class="sp-fixed-purchase__cart js-fixed-purchase__cart js-add-cart"
+          type="button"
+          aria-label="Add to cart"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 7H6M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="js-cardNum">0</span>
+        </button>
+
+        <button class="sp-fixed-purchase__buy js-buy-now" type="button">ACQUISTA ORA</button>
+      </div>
+    </div>
+  </section>
 </div>
 
 {% comment %} 产品需要的数据 {% endcomment %}

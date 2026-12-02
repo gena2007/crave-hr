@@ -171,9 +171,328 @@
     outline-offset: 3px;
   }
 
-  #root.sp-winter-boots~ :is(.sp-shopping-drawer, .sp-fixed-purchase-mount, .sp-to-top) {
+  #root.sp-winter-boots~ :is(.sp-shopping-drawer, .sp-to-top) {
     display: none;
   }
+
+/* 页面底部固定加购栏：样式提取自 ID-419-YH107754-EN */
+@keyframes spButtonSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sp-fixed-purchase {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 990;
+  padding: 10px 18px;
+  border-top: 1px solid rgba(15, 23, 42, .1);
+  background: #fffffff7;
+  box-shadow: 0 -12px 36px #0f172a24;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(105%);
+  transition: opacity .25s ease, visibility .25s ease, transform .3s cubic-bezier(.2, .8, .2, 1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.sp-fixed-purchase.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sp-fixed-purchase__inner {
+  display: grid;
+  align-items: center;
+  margin: 0 auto;
+  grid-template-columns: minmax(260px, 1fr) auto auto auto;
+  gap: 12px;
+}
+
+.sp-fixed-purchase__product {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.sp-fixed-purchase__image {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f8fafc;
+  object-fit: contain;
+}
+
+.sp-fixed-purchase__meta {
+  min-width: 0;
+}
+
+.sp-fixed-purchase__title {
+  overflow: hidden;
+  margin: 0 0 5px;
+  color: #333a45;
+  font-size: clamp(13px, calc(9.44444444px + 0.46296296vw), 15px);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-fixed-purchase__prices {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.sp-fixed-purchase__compare {
+  color: #9ca3af;
+  font-size: clamp(13px, calc(9.44444444px + 0.46296296vw), 15px);
+  text-decoration: line-through;
+}
+
+.sp-fixed-purchase__price {
+  color: #e63f1f;
+  font-size: clamp(16px, calc(10.66666667px + 0.69444444vw), 19px);
+  font-weight: 900;
+}
+
+.sp-fixed-purchase__options {
+  display: flex;
+  gap: 8px;
+}
+
+.sp-fixed-purchase__select {
+  min-width: 118px;
+  height: 48px;
+  padding: 0 22px 0 14px;
+  border: 1px solid #d9dde3;
+  border-radius: 9px;
+  background-color: #fff;
+  font-size: clamp(13px, calc(9.44444444px + 0.46296296vw), 15px);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-fixed-purchase__qty {
+  display: grid;
+  overflow: hidden;
+  width: 148px;
+  height: 48px;
+  border: 1px solid #d9dde3;
+  border-radius: 9px;
+  grid-template-columns: 44px 60px 44px;
+}
+
+.sp-fixed-purchase__qty button {
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: #111827;
+  font-size: clamp(22px, calc(22px + 0vw), 22px);
+  cursor: pointer;
+}
+
+.sp-fixed-purchase__qty .js-calcNumber {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid #edf0f3;
+  border-left: 1px solid #edf0f3;
+  outline: 0;
+  background: #fff;
+  color: #111827;
+  font-size: clamp(16px, calc(16px + 0vw), 16px);
+  font-weight: 850;
+  text-align: center;
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
+.sp-fixed-purchase__qty .js-calcNumber::-webkit-inner-spin-button {
+  display: none;
+}
+
+.sp-fixed-purchase__cart {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 48px;
+  border: 1px solid #d9dde3;
+  border-radius: 9px;
+  background: #fff;
+  color: #111827;
+  cursor: pointer;
+}
+
+.sp-fixed-purchase__cart .js-cardNum {
+  position: absolute;
+  top: -4px;
+  right: 6px;
+  display: grid;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 5px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--primary-color, #ff542f);
+  color: #fff;
+  font-size: clamp(11px, calc(11px + 0vw), 11px);
+  font-weight: 900;
+  place-items: center;
+}
+
+.sp-fixed-purchase__buy {
+  min-width: 210px;
+  height: 50px;
+  padding: 0 25px;
+  border: 0;
+  border-radius: 10px;
+  background: #1C8F2B;
+  color: #fff;
+  font-size: clamp(14px, calc(8.66666667px + 0.69444444vw), 17px);
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  animation: heartbeat 3s ease-in-out infinite both;
+}
+
+ .sp-fixed-purchase__buy:hover {
+  background: #167A22;
+  box-shadow: 0 6px 14px rgb(28 152 28 / 24%);
+  transform: translateY(-2px);
+}
+
+.sp-fixed-purchase button.is-loading,
+.sp-fixed-purchase button.is-disabled {
+  opacity: .55;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  body .sp-fixed-purchase {
+    padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+  }
+
+  body .sp-fixed-purchase__inner {
+    min-height: 118px;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  body .sp-fixed-purchase__product {
+    grid-column: 1 / -1;
+    gap: 9px;
+  }
+
+  body .sp-fixed-purchase__image {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    border-radius: 8px;
+  }
+
+  body .sp-fixed-purchase__title {
+    margin-bottom: 3px;
+    font-size: clamp(13px, calc(13px + 0vw), 13px);
+  }
+
+  body .sp-fixed-purchase__compare {
+    font-size: clamp(13px, calc(13px + 0vw), 13px);
+  }
+
+  body .sp-fixed-purchase__price {
+    font-size: clamp(16px, calc(16px + 0vw), 16px);
+  }
+
+  body .sp-fixed-purchase__options {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  body .sp-fixed-purchase__select {
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+    padding-left: 11px;
+    font-size: clamp(13px, calc(13px + 0vw), 13px);
+  }
+
+  body .sp-fixed-purchase__qty {
+    width: 100%;
+    height: 45px;
+    grid-template-columns: 1fr 1.2fr 1fr;
+  }
+
+  body .sp-fixed-purchase__cart {
+    display: flex;
+    width: 100%;
+    height: 45px;
+  }
+
+  body .sp-fixed-purchase__actions {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1.4fr 100px 2.2fr;
+    gap: 7px;
+  }
+
+  body .sp-fixed-purchase__buy {
+    min-width: 0;
+    width: 100%;
+    height: 45px;
+    padding: 0 10px;
+    font-size: clamp(14px, calc(14px + 0vw), 14px);
+  }
+}
+
+@media (width > 768px) {
+  .sp-fixed-purchase__actions {
+    display: contents;
+  }
+}
+
+@keyframes heartbeat-mobile {
+  0%, 18%, 100% { transform: scale(1); }
+  3%, 15% { transform: scale(1.01); }
+  6% { transform: scale(.99); }
+  9% { transform: scale(1.02); }
+}
+
+@media (max-width: 768px) {
+  body.sp-has-fixed-purchase { padding-bottom: 160px; }
+  body .sp-fixed-purchase__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+  }
+  body .sp-fixed-purchase__actions {
+    grid-template-columns: minmax(0, 1.4fr) clamp(48px, 20vw, 100px) minmax(0, 2.2fr);
+    min-width: 0;
+  }
+  body .sp-fixed-purchase__actions > *,
+  body .sp-fixed-purchase__qty .js-calcNumber {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  body .sp-fixed-purchase__qty {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  body .sp-fixed-purchase__select { flex: 1 1 0; min-width: 0; }
+  body .sp-fixed-purchase__buy {
+    padding-inline: clamp(4px, 1.5vw, 10px);
+    font-size: clamp(12px, 3.6vw, 14px);
+    overflow-wrap: anywhere;
+    animation-name: heartbeat-mobile;
+  }
+}
 
   /* 公告栏 */
   #root .sp-winter-bottom-offer__cta span {
@@ -230,7 +549,7 @@
     gap: 25px;
     min-height: 70px;
     padding: 8px 12px;
-    border: 1px solid #b6b6b6;
+    border: 1px solid rgba(0, 0, 0, 0.2);
     border-radius: 10px;
     color: #456173;
     
@@ -254,7 +573,7 @@
   #root .sp-winter-bottom-offer__divider {
     width: 1px;
     height: 38px;
-    background: #ccc;
+    background: rgba(0, 0, 0, 0.2);
     flex: none;
   }
 
@@ -510,9 +829,14 @@ box-sizing: border-box;
   }
 
   #root .sp-winter-header__actions .sph__cart {
-    border: 1px solid #999;
+    border: 1px solid rgba(0, 0, 0, 0.2);
     background: transparent;
     color: #000000;
+  }
+
+  #root .sp-winter-header__cart-label {
+    font-size: 18px;
+    font-weight: 500;
   }
 
   #root .sp-winter-header__actions .sph__cart-count.sp-gray {
@@ -697,7 +1021,7 @@ box-sizing: border-box;
   }
 
   #root .sp-winter-hero__title {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0;
@@ -727,10 +1051,8 @@ box-sizing: border-box;
     align-self: start;
     aspect-ratio: 4 / 5;
     width: 100%;
-    max-height: 650px;
     overflow: hidden;
     border-radius: 14px;
-    background: #eee;
   }
 
   #root .sp-winter-hero__media video {
@@ -793,7 +1115,7 @@ box-sizing: border-box;
   #root .sp-winter-hero__guarantee {
     
     color: #000000;
-    margin: 0 0 8px;
+    margin: 0 0 10px;
   }
 
 
@@ -1008,7 +1330,21 @@ box-sizing: border-box;
 
 
     #root .sp-winter-hero__availability {
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    #root .sp-winter-hero__shipping,
+    #root .sp-winter-hero .sp-winter-hero__stock {
+      flex: 0 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    #root .sp-winter-hero__shipping {
+      padding-right: 12px;
     }
   }
 
@@ -1220,7 +1556,7 @@ box-sizing: border-box;
     width: 100%;
     height: auto;
     aspect-ratio: 1;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 18px;
     background: #e7eceb;
   }
@@ -1635,9 +1971,9 @@ box-sizing: border-box;
     padding-block: 42px;
   }
 
-  #root .sp-winter-steady__card--results .sp-winter-steady__media {
+  /* #root .sp-winter-steady__card--results .sp-winter-steady__media {
     aspect-ratio: 540 / 590;
-  }
+  } */
 
   #root .sp-winter-steady__media {
     grid-area: media;
@@ -1656,6 +1992,10 @@ box-sizing: border-box;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  #root .sp-winter-steady__card--results .sp-winter-steady__media video {
+    object-fit: contain;
   }
 
   #root .sp-winter-steady__media--hyerdrive {
@@ -1796,36 +2136,42 @@ box-sizing: border-box;
   }
 
   #root .sp-winter-steady__cta {
+    box-sizing: border-box;
     display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
     gap: 14px;
     min-height: 80px;
-    padding: 10px;
+    padding: 10px 14px;
     background: #1C8F2B;
     color: #fff;
     border-radius: 9px;
-    
     font-weight: 700;
     text-decoration: none;
-    box-sizing: border-box;
   }
 
 
   #root .sp-winter-steady__cta svg {
+    display: block;
     width: 30px;
     height: 30px;
-    flex: none;
+    flex: 0 0 30px;
   }
 
-  #root .sp-winter-steady__cta span {
-    
+  #root .sp-winter-steady__cta-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: normal;
     font-weight: 700;
     letter-spacing: 0;
-    line-height: 1.3;
+    line-height: 1.2;
     color: #FFFFFF;
-    text-align: left;
-    vertical-align: top;
+    text-align: center;
   }
 
   #root .sp-winter-steady__cod {
@@ -1834,11 +2180,15 @@ box-sizing: border-box;
   }
 
   #root .sp-winter-steady__note {
+    box-sizing: border-box;
     display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     justify-content: center;
     align-items: flex-start;
+    flex-wrap: wrap;
     gap: 8px;
-    
     font-weight: 600;
   }
 
@@ -1851,7 +2201,11 @@ box-sizing: border-box;
   }
 
   #root .sp-winter-steady__note-copy {
+    flex: 0 1 auto;
     min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 
   #root .sp-winter-steady__note-copy strong {
@@ -2215,7 +2569,7 @@ box-sizing: border-box;
 
   #root .sp-winter-study__hurry {
     grid-area: hurry;
-    border-left: 1px solid #666666;
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2228,6 +2582,10 @@ box-sizing: border-box;
     height: 20px;
     flex: 0 0 20px;
     object-fit: contain;
+  }
+
+  #root .sp-winter-study__hurry-meter {
+    display: none;
   }
 
   #root .sp-winter-study__promo,
@@ -2351,7 +2709,7 @@ box-sizing: border-box;
     align-items: center;
     gap: 10px;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgb(0 0 0 / 0.5);
+    border-bottom: 1px solid rgb(0 0 0 / 0.2);
   }
 
   #root .sp-winter-reviews__avatar {
@@ -2717,8 +3075,8 @@ box-sizing: border-box;
     min-width: 0;
   }
 
+  #root .sp-winter-product__title span,
   #root .sp-winter-product__title {
-    
     line-height: 1.25;
     font-weight: 600;
     color: #0d2638;
@@ -3025,7 +3383,7 @@ box-sizing: border-box;
 
   #root .sp-winter-product__actions .js-add-cart {
     height: 60px;
-    border: 1px solid #555555;
+    border: 1px solid rgba(0, 0, 0, 0.2);
     color: #000000;
     
     font-weight: 500;
@@ -3218,7 +3576,7 @@ box-sizing: border-box;
     box-sizing: border-box;
     min-width: 0;
     margin: 0;
-    border: 1px solid #888;
+    border: 1px solid rgba(0, 0, 0, 0.2);
     border-radius: 10px;
     background: #fff;
   }
@@ -4067,19 +4425,17 @@ box-sizing: border-box;
   }
 
   #root.sp-winter-boots .sp-winter-hero__title {
-    
-    line-height: 1.08
+    line-height: 1.2;
   }
 
   #root.sp-winter-boots .sp-winter-hero__subtitle,
   #root.sp-winter-boots .sp-winter-hero__benefits {
-    
-    line-height: 1.5
+    line-height: 1.44;
   }
 
   #root.sp-winter-boots .sp-winter-study__value {
     
-    line-height: 1
+    line-height: 1;
   }
 
   #root.sp-winter-boots .sp-winter-study__table {
@@ -4140,10 +4496,6 @@ box-sizing: border-box;
     color: #000000;
     grid-template-columns: minmax(0, 580fr) minmax(0, 579fr);
     column-gap: 40px;
-  }
-
-  #root .sp-winter-product__title {
-    color: #0D2638;
   }
 
 
@@ -4275,7 +4627,6 @@ box-sizing: border-box;
 
   #root .sp-winter-bottom-offer__stock {
     min-height: 70px;
-    border: 1px solid #333333;
     border-radius: 10px;
     color: #0D2638;
   }
@@ -4465,10 +4816,12 @@ box-sizing: border-box;
 
 #root .sp-winter-hero .sp-winter-hero__stock {
   font-size: clamp(12px, calc(11.16px + 0.2vw), 14px);
+  line-height: 1.85;
 }
 
 #root .sp-winter-hero__shipping{
   font-size: clamp(12px, calc(11.16px + 0.2vw), 14px);
+  line-height: 1.85;
 }
 
 #root .sp-winter-hero__availability {
@@ -4667,6 +5020,7 @@ box-sizing: border-box;
   font-size: clamp(20px, calc(20px + 0vw), 20px);
 }
 
+#root .sp-winter-product__title span,
 #root .sp-winter-product__title {
   font-size: clamp(28px, calc(17.01px + 1.6vw), 40px);
 }
@@ -4732,7 +5086,8 @@ box-sizing: border-box;
 }
 
 #root .sp-winter-steady__cta span {
-  font-size: clamp(23.8px, calc(22.32px + 0.39vw), 28px);
+  font-size: clamp(20px, calc(18.06px + 0.518vw), 28px);
+  color: #FFFFFF;
 }
 
 #root .sp-winter-steady__label {
@@ -5028,8 +5383,8 @@ body.js-drawer-open { overflow: hidden; }
     max-width: none;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
-    padding-left: 15px;
-    padding-right: 15px;
+    display: block;
+    padding-inline: 0;
     overflow: hidden;
   }
 
@@ -5773,7 +6128,6 @@ body.js-drawer-open { overflow: hidden; }
     width: 7px !important;
     height: 8px !important;
     visibility: visible !important;
-    opacity: 1 !important;
   }
 }
 
@@ -6039,6 +6393,8 @@ body.js-drawer-open { overflow: hidden; }
     max-width: none;
     height: 50px;
     min-height: 50px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
     padding: 9px 42px 9px 12px;
     border-radius: 12px;
     font-size: clamp(18px, calc(15.18px + 0.75vw), 23px);
@@ -6602,7 +6958,8 @@ body.js-drawer-open { overflow: hidden; }
     #root .sp-winter-foot-problems__image {
       aspect-ratio: 345 / 230;
       border-radius: 10px;
-    }
+      object-fit: cover;
+}
 
     #root .sp-winter-foot-problems__label {
       top: 16px;
@@ -7023,14 +7380,43 @@ body.js-drawer-open { overflow: hidden; }
     }
 
     #root .sp-winter-steady__cta {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       min-height: 50px;
-      
+      padding: 8px 10px;
       gap: 8px;
+    }
+
+    #root .sp-winter-steady__cta-text {
+      flex: 1 1 0%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: normal;
+      text-align: center;
     }
 
     #root .sp-winter-steady__cta svg {
       width: 22px;
       height: 22px;
+      flex: 0 0 22px;
+    }
+
+    #root .sp-winter-steady__note {
+      width: 100%;
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 8px;
+    }
+
+    #root .sp-winter-steady__note-copy {
+      flex: 1 1 100%;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      text-align: center;
     }
 
 
@@ -7213,7 +7599,7 @@ body.js-drawer-open { overflow: hidden; }
       display: none;
     }
 
-    /* 移动端：提示文字后显示四格库存提示，PC 端不显示 */
+    /* 移动端：使用真实四格元素，只有第一个红色格子闪烁 */
     #root .sp-winter-study__hurry {
       display: flex;
       align-items: center;
@@ -7221,21 +7607,26 @@ body.js-drawer-open { overflow: hidden; }
       gap: 10px;
     }
 
-    #root .sp-winter-study__hurry::after {
-      content: "";
-      display: inline-block;
-      flex: 0 0 41px;
+    #root .sp-winter-study__hurry-meter {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 3px;
       width: 41px;
       height: 8px;
-      background:
-        linear-gradient(to right,
-          #e5392d 0 8px,
-          transparent 8px 11px,
-          #E8E8E8 11px 19px,
-          transparent 19px 22px,
-          #E8E8E8 22px 30px,
-          transparent 30px 33px,
-          #E8E8E8 33px 41px);
+    }
+
+    #root .sp-winter-study__hurry-meter > span {
+      display: block;
+      flex: 0 0 8px;
+      width: 8px;
+      height: 8px;
+      background: #E8E8E8;
+    }
+
+    #root .sp-winter-study__hurry-meter > span:first-child {
+      background: #E5392D;
+      animation: quickfade .8s linear infinite;
     }
 
     #root .sp-winter-study__research {
@@ -7935,10 +8326,6 @@ body.js-drawer-open { overflow: hidden; }
       text-align: left;
     }
 
-    .sp-winter-boots .sp-winter-gallery__track {
-      padding-inline: 0;
-    }
-
     .sp-winter-boots .sp-winter-gallery__slide {
       width: 110px;
       aspect-ratio: 110 / 132;
@@ -8018,11 +8405,6 @@ body.js-drawer-open { overflow: hidden; }
       grid-template-columns: 1fr;
     }
 
-    #root.sp-winter-boots .sp-winter-gallery__track {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px
-    }
-
     #root.sp-winter-boots .sp-winter-study__value {
       
       line-height: 1
@@ -8035,29 +8417,7 @@ body.js-drawer-open { overflow: hidden; }
       row-gap: clamp(18px, 5vw, 24px)
     }
 
-    #root.sp-winter-boots .sp-winter-gallery__track {
-      grid-template-columns: repeat(2, minmax(0, 1fr))
-    }
 
-    /* Mobile gallery spans the full viewport; slides remain horizontally scrollable */
-    #root.sp-winter-boots .sp-winter-gallery__track {
-      box-sizing: border-box;
-      display: block;
-      width: 100vw;
-      max-width: none;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      padding-inline: 15px;
-      overflow: hidden;
-    }
-
-    #root.sp-winter-boots .sp-winter-gallery__track .swiper-wrapper {
-      display: flex;
-      flex-wrap: nowrap;
-      width: max-content;
-      min-width: max-content;
-      max-width: none;
-    }
   
 
     #root.sp-winter-boots .sp-faq__question {
@@ -8163,4 +8523,44 @@ body.js-drawer-open { overflow: hidden; }
     height: 30px;
     flex: 0 0 30px;
   }
+}
+
+
+/* Requested refinements: Trustpilot image sizing and animations */
+#root .sp-winter-reviews__trustpilot img {
+  display: inline-block;
+  width: 30px;
+  height: auto;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  #root .sp-winter-reviews__trustpilot img {
+    width: 20px;
+  }
+}
+
+@keyframes quickfade {
+  0%, 45% { opacity: 1; }
+  60%, 80% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes lp-shopping-stock-stripes {
+  from { background-position: 0 0; }
+  to { background-position: 34px 0; }
+}
+
+.sp-winter-boots .sp-winter-hero__meter span:first-child {
+  animation: quickfade .8s linear infinite;
+}
+
+#root .sp-winter-product__inventory-bar span {
+  background-size: 34px 34px;
+  animation: lp-shopping-stock-stripes 1.2s linear infinite;
+}
+
+#root .sp-winter-pain-point__offer .sp-winter-hero__stock.sp-winter-pain-point__stock {
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
 }
