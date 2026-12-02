@@ -3642,20 +3642,21 @@ box-sizing: border-box;
   #root.sp-winter-boots .sp-faq__answer {
     padding: 0 19px 18px;
     color: #000;
-    
     line-height: 1.5;
     overflow-wrap: anywhere;
-    max-height: 0;
-    overflow: hidden;
     opacity: 0;
-    padding-bottom: 0;
+    transform: translateY(-6px);
     font-weight: 400;
-    transition: max-height .28s ease, opacity .2s ease, padding-bottom .28s ease;
+    transition: opacity .2s ease, transform .2s ease;
   }
 
   #root.sp-winter-boots .sp-faq__item.is-visible .sp-faq__answer {
     opacity: 1;
-    padding-bottom: 18px;
+    transform: translateY(0);
+  }
+
+  #root.sp-winter-boots .sp-faq__item.is-visible .sp-faq__icon {
+    transform: rotate(180deg);
   }
 
   /* 移动端：保留箭头，问题自然换行，卡片高度随内容变化 */

@@ -300,38 +300,50 @@
   update();
 })();
 
-/* 常见问题交互 */
+/* 常见问题交互：不使用 max-height，内容高度自然展开 */
 (() => {
   const faq = document.querySelector('#faq .sp-faq__list');
   if (!faq || faq.dataset.accordionReady) return;
   faq.dataset.accordionReady = 'true';
+
+  const closeItem = (item) => {
+    if (!item || !item.hasAttribute('open')) return;
+    if (item._faqCloseTimer) {
+      window.clearTimeout(item._faqCloseTimer);
+      item._faqCloseTimer = null;
+    }
+    item.classList.remove('is-visible');
+    item._faqCloseTimer = window.setTimeout(() => {
+      item.removeAttribute('open');
+      item._faqCloseTimer = null;
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 210);
+  };
+
+  const openItem = (item) => {
+    if (item._faqCloseTimer) {
+      window.clearTimeout(item._faqCloseTimer);
+      item._faqCloseTimer = null;
+    }
+    item.setAttribute('open', '');
+    requestAnimationFrame(() => item.classList.add('is-visible'));
+  };
+
   faq.addEventListener('click', (event) => {
     const summary = event.target.closest('.sp-faq__question');
     if (!summary) return;
     const item = summary.closest('.sp-faq__item');
     if (!item) return;
     event.preventDefault();
-    const answer = item.querySelector('.sp-faq__answer');
-    const isOpen = item.hasAttribute('open');
+
+    const isOpen = item.hasAttribute('open') && item.classList.contains('is-visible');
     faq.querySelectorAll('.sp-faq__item[open]').forEach((openItem) => {
-      if (openItem !== item) {
-        openItem.classList.remove('is-visible');
-        openItem.querySelector('.sp-faq__answer').style.maxHeight = '0px';
-        setTimeout(() => openItem.removeAttribute('open'), 280);
-      }
+      if (openItem !== item) closeItem(openItem);
     });
-    if (isOpen) {
-      item.classList.remove('is-visible');
-      answer.style.maxHeight = '0px';
-      setTimeout(() => item.removeAttribute('open'), 280);
-      return;
-    }
-    item.setAttribute('open', '');
-    item.classList.add('is-visible');
-    answer.style.maxHeight = `${answer.scrollHeight}px`;
+
+    if (isOpen) closeItem(item);
+    else openItem(item);
   });
 })();
-
 
 
 /* 图库交互 */
