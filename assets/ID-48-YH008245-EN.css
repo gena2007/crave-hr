@@ -3392,7 +3392,6 @@ box-sizing: border-box;
     font-weight: 700;
     line-height: 1.3;
     color: #FFFFFF;
-    animation: heartbeat 3s ease-in-out infinite both;
   }
 
   #root .sp-winter-product__actions .js-buy-now:hover {
@@ -4501,7 +4500,6 @@ box-sizing: border-box;
   #root .sp-winter-pain-point__cta,
   #root .sp-winter-steady__cta,
   #root .sp-winter-study__cta,
-  #root .sp-winter-product__actions .js-buy-now,
   #root .sp-winter-bottom-offer__cta {
     transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
     animation: heartbeat 3s ease-in-out infinite both;
