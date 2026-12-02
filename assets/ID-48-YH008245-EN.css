@@ -272,7 +272,7 @@
   min-width: 118px;
   height: 48px;
   padding: 0 22px 0 14px;
-  border: 1px solid #d9dde3;
+  border: none;
   border-radius: 9px;
   background-color: #fff;
   font-size: clamp(13px, calc(9.44444444px + 0.46296296vw), 15px);
@@ -856,6 +856,7 @@ box-sizing: border-box;
     background: #199719;
     color: #fff;
     border: 0;
+    animation: heartbeat 3s ease-in-out infinite both;
   }
 
   #root .sp-winter-header__icon {
@@ -7561,7 +7562,8 @@ body.js-drawer-open { overflow: hidden; }
     }
 
     #root .sp-winter-study__grid {
-      width: calc(100% - 30px);
+      width: 100%;
+      min-width: 0;
       gap: 36px;
     }
 
@@ -7581,7 +7583,7 @@ body.js-drawer-open { overflow: hidden; }
 
     #root .sp-winter-study__desc {
       text-align: left;
-      
+      padding-right: 10px;
       margin: 0;
     }
 
@@ -7750,7 +7752,7 @@ body.js-drawer-open { overflow: hidden; }
     }
 
     #root .sp-winter-study__research {
-      contain-intrinsic-size: auto 520px;
+      contain-intrinsic-size: none;
     }
 
     #root .sp-winter-study__comparison {
@@ -8260,7 +8262,7 @@ body.js-drawer-open { overflow: hidden; }
 
     #root .sp-winter-product__options .js-option-swatch img {
       width: 100%;
-      height: 95%;
+      height: 100%;
       object-fit: contain;
       display: block;
       max-width: 100%;
@@ -8727,4 +8729,112 @@ body.js-drawer-open { overflow: hidden; }
       overflow: visible;
       padding: 3px;
     }
+}
+
+
+/* Mobile: disable hover-only visual changes on buttons and interactive controls.
+   Desktop hover behavior remains unchanged. Active/selected states are preserved. */
+@media (max-width: 768px) {
+  /* Fixed purchase bar */
+  body .sp-fixed-purchase__buy:hover {
+    background: #1C8F2B !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Header links, order button and header surface */
+  #root .sp-winter-header__nav a:hover {
+    text-decoration: none !important;
+  }
+
+  #root .sp-winter-header:hover {
+    box-shadow: 0 4px 14px rgb(13 38 56 / 12%) !important;
+  }
+
+  #root.sp-winter-boots .sp-winter-header__row a.sp-winter-header__order:hover {
+    background: #199719 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  #root .sp-winter-header__actions .sph__cart.js-cart:hover {
+    background: transparent !important;
+    border-color: rgba(0, 0, 0, 0.2) !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Main page CTA buttons */
+  #root .sp-winter-hero .sp-winter-hero__cta:hover,
+  #root .sp-winter-pain-point__cta:hover,
+  #root .sp-winter-steady__cta:hover,
+  #root .sp-winter-study__cta:hover,
+  #root .sp-winter-bottom-offer__cta:hover {
+    background: #1C981C !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Product purchase button: retain its normal mobile red background */
+  #root .sp-winter-product__actions .js-buy-now:hover,
+  .sp-winter-boots .sp-winter-product__actions .js-buy-now:hover {
+    background: #d41313 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Foot-problem tabs: keep selected tab styling, remove only hover styling */
+  #root .sp-winter-foot-problems__tab:not(.active):not([aria-pressed="true"]):hover {
+    background: transparent !important;
+    border-color: #666666 !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  /* Back-to-top control */
+  .sp-to-top:hover {
+    box-shadow: 0 3px 14px #00000029 !important;
+    transform: translateY(0) !important;
+  }
+
+  /* Cart drawer controls */
+  .sp-page-cart-drawer__close:hover {
+    background: #f4f6f8 !important;
+    transform: none !important;
+  }
+
+  .sp-cart-drawer__remove:hover {
+    background: transparent !important;
+    color: var(--gray-color, #4D4D4D) !important;
+  }
+
+  .sp-page-cart-drawer .sp-page-cart-drawer__checkout:hover,
+  .sp-page-cart-drawer .sp-page-cart-drawer__footer .sp-page-cart-drawer__checkout:hover,
+  .sp-page-cart-drawer__panel .sp-page-cart-drawer__checkout:hover,
+  .sp-page-cart-drawer__checkout.js-cart-drawer__checkout:hover {
+    background: #1C8F2B !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Disable hover transitions on these mobile interactive elements */
+  #root .sp-winter-header__nav a,
+  #root .sp-winter-header__order,
+  #root .sp-winter-header__actions .sph__cart.js-cart,
+  #root .sp-winter-hero .sp-winter-hero__cta,
+  #root .sp-winter-pain-point__cta,
+  #root .sp-winter-steady__cta,
+  #root .sp-winter-study__cta,
+  #root .sp-winter-product__actions .js-buy-now,
+  #root .sp-winter-bottom-offer__cta,
+  #root .sp-winter-foot-problems__tab,
+  .sp-fixed-purchase__buy,
+  .sp-to-top,
+  .sp-page-cart-drawer__close,
+  .sp-cart-drawer__remove,
+  .sp-page-cart-drawer__checkout {
+    transition: none !important;
+  }
 }

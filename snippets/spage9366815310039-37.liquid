@@ -511,7 +511,7 @@
     </div>
   </section>
 
-  <section class="sp-winter-trust" aria-label="Shopping benefits">
+  <section class="sp-winter-trust reveal-on-scroll" aria-label="Shopping benefits">
     <div class="sp-winter-container sp-winter-trust__grid">
       <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-back.webp?v=1796001346" alt="" aria-hidden="true" data-sp-icon="money-back" /><div><h2 >30-Day Money Back</h2><p >We're confident you'll love it—try it risk-free for 30 days or request a full refund.</p></div></article>
       <article class="sp-winter-trust__item"><img class="sp-winter-trust__icon" src="https://cdn.shopify.com/s/files/1/0688/0460/8043/files/YH008245-48-icon-worldwide.webp?v=1796001257" alt="" aria-hidden="true" data-sp-icon="shipping" /><div><h2 >Tracked Worldwide Shipping</h2><p >Every order includes real-time tracking and insurance against loss or theft in transit.</p></div></article>
@@ -549,7 +549,7 @@
   {%- endfor -%}
   {% # theme-check-enable AssetPreload %}
 
-  <section class="sp-winter-gallery" aria-labelledby="sp-winter-gallery-title">
+  <section class="sp-winter-gallery reveal-on-scroll" aria-labelledby="sp-winter-gallery-title">
     <h2 class="sp-winter-gallery__title" id="sp-winter-gallery-title">Join Thousands Of Happy Customers!</h2>
 
     <div class="sp-winter-gallery__track" data-sp-winter-gallery>
@@ -580,7 +580,7 @@
 
   {%- assign sp_foot_names = 'Plantar Fasciitis|Flat Feet|Bunions|Achilles Strain|Hammertoes' | split: '|' -%}
   {%- assign sp_foot_keys = 'plantar-fasciitis|flat-feet|bunions|achilles-strain|hammertoes' | split: '|' -%}
-  <section class="sp-winter-foot-problems" aria-labelledby="sp-foot-title" data-sp-foot-problems>
+  <section class="sp-winter-foot-problems reveal-on-scroll" aria-labelledby="sp-foot-title" data-sp-foot-problems>
     <div class="sp-winter-foot-problems__inner">
       <h2 class="sp-winter-foot-problems__title" id="sp-foot-title">Instantly Relieves These <span>Common Foot Problems:</span></h2>
       <p class="sp-winter-foot-problems__desc">Europe's No. 1 choice for everyday foot comfort and support.</p>
@@ -657,7 +657,7 @@
   </section>
 
   {% comment %} 痛点科普与足部支持方案 {% endcomment %}
-  <section class="sp-winter-pain-point" aria-label="Foot pain education">
+  <section class="sp-winter-pain-point reveal-on-scroll" aria-label="Foot pain education">
     <div class="sp-winter-container">
       <div class="sp-winter-pain-point__grid">
         <div class="sp-winter-pain-point__media">
@@ -746,7 +746,7 @@
   </section>
 
 {% comment %} 四组图文展示 {% endcomment %}
-<section class="sp-winter-steady" aria-labelledby="sp-winter-steady-title">
+<section class="sp-winter-steady reveal-on-scroll" aria-labelledby="sp-winter-steady-title">
   <div class="sp-winter-container">
     <h2 class="sp-winter-steady__title" id="sp-winter-steady-title">Beautiful &amp; Steady: Travel with Greater Ease This Winter</h2>
     <div class="sp-winter-steady__cards">
@@ -859,7 +859,7 @@
 </section>
 
 {% comment %} 数据模块 {% endcomment %}
-<section class="sp-winter-study" aria-labelledby="sp-winter-study-title">
+<section class="sp-winter-study reveal-on-scroll" aria-labelledby="sp-winter-study-title">
   <div class="sp-winter-container sp-winter-study__grid">
     <div class="sp-winter-study__research">
       <h2 class="sp-winter-study__title" id="sp-winter-study-title">Tested Comfort That Lasts All Day</h2>
@@ -949,7 +949,7 @@
 
 
 {% comment %} 评论展示：截图文案供设计预览；上线前核实评论、评分和验证状态 {% endcomment %}
-<section class="sp-winter-reviews" id="reviews" aria-labelledby="sp-winter-reviews-title">
+<section class="sp-winter-reviews reveal-on-scroll" id="reviews" aria-labelledby="sp-winter-reviews-title">
   <div class="sp-winter-container">
     <header class="sp-winter-reviews__heading">
       <h2 class="sp-winter-reviews__title" id="sp-winter-reviews-title">Hear It From Our Customers</h2>
@@ -1064,7 +1064,7 @@
 </section>
 
 {% comment %} 智能细节展示：三张视频功能卡片 {% endcomment %}
-<section class="sp-winter-details" aria-labelledby="sp-winter-details-title">
+<section class="sp-winter-details reveal-on-scroll" aria-labelledby="sp-winter-details-title">
   <div class="sp-winter-container">
     <header class="sp-winter-details__heading">
       <h2 class="sp-winter-details__title" id="sp-winter-details-title">Comfort Starts With Smarter Details</h2>
@@ -1109,7 +1109,7 @@
 </section>
 
 {% comment %} 尺码表：PC 双列 / 移动端纵向排列 {% endcomment %}
-<section class="sp-size-module" id="size" aria-labelledby="sp-size-title">
+<section class="sp-size-module reveal-on-scroll" id="size" aria-labelledby="sp-size-title">
   <div class="sp-size-module__inner">
     <h2 class="sp-size-module__title" id="sp-size-title">Size Chart</h2>
     <div class="sp-size-module__left">
@@ -1152,7 +1152,7 @@
 </section>
   
   {% comment %} 产品购买模块：保留 Liquid 商品数据及业务类名 {% endcomment %}
-  <section id="shopping" class="sp-winter-product" aria-labelledby="sp-winter-product-title">
+  <section id="shopping" class="sp-winter-product reveal-on-scroll" aria-labelledby="sp-winter-product-title">
     {%- assign sp_variant = product.selected_or_first_available_variant -%}
     <div class="sp-winter-container sp-winter-product__grid">
       <div class="sp-winter-product__media">
@@ -1288,7 +1288,7 @@
   
 
   {% comment %} FAQ {% endcomment %}
-  <section class="sp-faq" id="faq" aria-labelledby="sp-faq-title">
+  <section class="sp-faq reveal-on-scroll" id="faq" aria-labelledby="sp-faq-title">
     <div class="sp-faq__inner">
       <h2 class="sp-faq__title" id="sp-faq-title">Frequently Asked Questions</h2>
       {% assign sp_faq_questions = 'Can these shoes help with daily foot pain?|What issues can these shoes help support?|Can I add an orthotic?|Will the wide toe box loosen my heels?|How long should I wear them to see results?' | split: '|' %}
@@ -1312,7 +1312,7 @@
   </section>
 
   {% comment %} 购买引导 {% endcomment %}
-  <section class="sp-winter-bottom-offer" aria-label="Special offer">
+  <section class="sp-winter-bottom-offer reveal-on-scroll" aria-label="Special offer">
     <div class="sp-winter-bottom-offer__inner">
       <a class="sp-winter-bottom-offer__cta" href="#shopping">
         <span class="sp-winter-bottom-offer__discount">
