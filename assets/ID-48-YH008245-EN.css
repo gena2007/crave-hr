@@ -856,7 +856,6 @@ box-sizing: border-box;
     background: #199719;
     color: #fff;
     border: 0;
-    animation: heartbeat 3s ease-in-out infinite both;
   }
 
   #root .sp-winter-header__icon {
