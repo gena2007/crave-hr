@@ -729,7 +729,7 @@ box-sizing: border-box;
     flex-flow: row nowrap;
     justify-content: space-between;
     align-items: center;
-    gap: 28px;
+    gap: 0;
     width: calc(100% - 32px);
     max-width: none;
     height: 100%;
@@ -764,6 +764,7 @@ box-sizing: border-box;
     flex: 1 1 auto;
     min-width: 0;
     justify-content: center;
+    margin-right: clamp(24px, calc(35.8333vw - 406px), 110px);
   }
 
   #root .sp-winter-header__actions {
@@ -785,6 +786,14 @@ box-sizing: border-box;
   }
 
 
+  #root .sp-winter-header__delivery,
+  #root .sp-winter-header__divider {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.66;
+    color: #0D2638;
+  }
+
   #root .sp-winter-header__divider {
     width: 1px;
     height: 1em;
@@ -793,7 +802,7 @@ box-sizing: border-box;
 
   #root .sp-winter-header__nav {
     justify-content: center;
-    gap: 65px;
+    gap: 55px;
   }
 
 
@@ -5316,7 +5325,7 @@ body.js-drawer-open { overflow: hidden; }
 /* Final compatibility rules for the page-specific drawer and header. */
 #root.sp-winter-boots .sp-winter-header__row { display:flex; justify-content:space-between; align-items:center; flex-wrap:nowrap; }
 #root.sp-winter-boots .sp-winter-header__brand, #root.sp-winter-boots .sp-winter-header__actions { flex:0 0 auto; }
-#root.sp-winter-boots .sp-winter-header__nav { flex:1 1 auto; justify-content:center; }
+#root.sp-winter-boots .sp-winter-header__nav { flex:1 1 auto; justify-content:flex-end; }
 .sp-page-cart-drawer__loading { display:none; padding:12px 20px; text-align:center; }
 .sp-page-cart-drawer__loading.is-visible { display:block; }
 .sp-page-cart-drawer:has([data-sp-cart-empty].is-visible) .sp-page-cart-drawer__items { flex:0 0 auto; padding:0; }
@@ -5409,7 +5418,6 @@ body.js-drawer-open { overflow: hidden; }
   letter-spacing: 0;
   line-height: 30px;
   color: #0D2638;
-  padding: 0 15px;
 }
 
 #root .sp-winter-header__mobile-order {
@@ -8564,3 +8572,4 @@ body.js-drawer-open { overflow: hidden; }
 #root .sp-winter-pain-point__offer .sp-winter-hero__stock.sp-winter-pain-point__stock {
   border: 1px solid rgba(0, 0, 0, 0.2) !important;
 }
+
