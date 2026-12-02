@@ -1428,12 +1428,21 @@
       {%- unless product.has_only_default_variant -%}
         <div class="sp-fixed-purchase__options">
           {%- for option in product.options_with_values -%}
+            {%- liquid
+              assign select_displayname = ''
+              case forloop.index
+                when 1
+                  assign select_displayname = 'Color'
+                when 2
+                  assign select_displayname = 'Size'
+              endcase
+            -%}
             <select
               class="sp-fixed-purchase__select js-variant-select"
               data-option-index="{{ forloop.index0 }}"
-              aria-label="{{ option.name | escape }}"
+              aria-label="{{ select_displayname | escape }}"
             >
-              <option value="" selected>{{ option.name | escape }}</option>
+              <option value="" selected>{{ select_displayname | escape }}</option>
               {%- for value in option.values -%}
                 {%- liquid
                   assign select_display_value = value
